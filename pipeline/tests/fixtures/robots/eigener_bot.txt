@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /
+
+User-agent: RatsMonitorBot
+Disallow: /privat/
+Crawl-delay: 3

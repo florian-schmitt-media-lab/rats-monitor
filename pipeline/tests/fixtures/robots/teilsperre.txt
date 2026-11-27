@@ -1,0 +1,4 @@
+# Form wie *.gremien.info
+User-agent: *
+Disallow: /config/
+Disallow: /documents.php

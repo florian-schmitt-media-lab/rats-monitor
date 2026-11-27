@@ -1,0 +1,17 @@
+{
+  "stand": "2026-09-24",
+  "hinweis": "Die eine Wahrheit fuer Ladezeit-Budgets. Liest: kalttest.py (taeglicher Kalttest, Cloud-Run-Job ratsmonitor-kalttest) und lib/perf-invarianten.test.ts. Budget ~1,5-2x der Referenz; wer eine Zeit verbessert, schreibt hier Referenz und Commit fort (Skill kaltstart-messen).",
+  "region": "fra1",
+  "stichprobe": { "vorlagen": 8, "max_ziehungen": 16, "mindestens_unbesucht": 3 },
+  "budgets": {
+    "vorlage_erste_erzeugung_kalt": { "budget_s": 5.0, "referenz": "2,2-2,9 s", "commit": "7df2061 4b4dca5" },
+    "vorlage_erste_erzeugung_warm": { "budget_s": 1.0, "referenz": "0,15-0,45 s", "commit": "7df2061" },
+    "heute_ttfb": { "budget_s": 1.2, "referenz": "0,4 s aus dem CDN", "commit": "d0f90ed" },
+    "gremium": { "budget_s": 2.5, "referenz": "2,0 s kalt (explorer.json 29 MB)", "commit": "94f8acd" },
+    "person": { "budget_s": 1.5, "referenz": "0,3-0,75 s", "commit": "4f67666" },
+    "explorer_teil_ttfb": { "budget_s": 1.5, "referenz": "ISR aus dem CDN", "commit": "cb7bb10" },
+    "gebiet_daten_ttfb": { "budget_s": 1.0, "referenz": "ISR aus dem CDN", "commit": "cb7bb10" },
+    "suche_warmup_kalt": { "budget_s": 12.0, "referenz": "4,6-6,8 s", "commit": "295f838 c3f50af" },
+    "suche_warm": { "budget_s": 1.0, "referenz": "0,14-0,3 s", "commit": "295f838" }
+  }
+}

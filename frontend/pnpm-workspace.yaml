@@ -1,0 +1,17 @@
+allowBuilds:
+  core-js: false
+  sharp: true
+onlyBuiltDependencies:
+  - sharp
+  - unrs-resolver
+# Sicherheits-Overrides für transitive Pakete, die Dependabot nicht selbst anheben kann.
+# Jeweils nur für die verwundbaren Bereiche.
+overrides:
+  # @google-cloud/storage 8.2.0 -> gaxios 6.7.1 pinnt uuid ^9. Fix gibt es erst in 11.1.1
+  # (Major-Sprung). gaxios 6 nutzt nur require("uuid").v4 für die Multipart-Boundary,
+  # uuid 11 liefert dafür weiter einen CommonJS-Export.
+  "uuid@<11.1.1": "^11.1.1"
+  # @google-cloud/storage 8.2.0 (fast-xml-parser ^5.3.4): Lockfile hing auf 5.9.3 fest
+  "fast-xml-parser@<5.10.1": "^5.10.1"
+  # next 16.3.6 hält baseline-browser-mapping auf 2.10.37
+  "baseline-browser-mapping@<2.11.0": "^2.11.0"

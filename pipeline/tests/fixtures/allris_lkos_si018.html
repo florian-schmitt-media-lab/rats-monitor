@@ -1,0 +1,959 @@
+
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de">
+<head>
+
+	<link rel="stylesheet" href="./conf/styles/defaults/responsive/styles.css" />
+	<link rel="stylesheet" href="./conf/styles/defaults/responsive/selectize.css" />
+	
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>ALLRIS - Sitzungsübersicht</title>
+	<link rel="shortcut icon" type="image/x-icon" href="./images/ALLRIS.ico" />
+	<meta name="description" content="3.9.5 (240514m)" />
+	<meta name="infoID" content=" 33.3950002.0" />
+	<meta name="language" content="de" />
+	<meta name="keywords" content="Ratsinformationssystem, Ratsinfo, Sitzungsdienst, ALLRIS" />
+	<meta name="classification" content="Government" />
+	<meta name="rating" content="Safe For Kids" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="text/javascript" src="./opt/scripting/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="./opt/scripting/jquery-accessibleMegaMenu.js"></script>
+    <script type="text/javascript" src="./opt/scripting/trap-focus.js"></script>
+	<script type="text/javascript" charset="UTF-8" src="./opt/scripting/selectize.js"></script>
+	<script type="text/javascript" src="./opt/scripting/selectize-plugin-a11y.js"></script>
+    <script type="text/javascript" src="./opt/scripting/allrisnet.js"></script>
+</head>
+
+<body onload="highlightInitalFromSearchfield();" style="overflow: visible; position: relative;">
+	<div id="allris" class="si018 normal">
+		<div id="cookieDialog" class="cookie-message" role="dialog" aria-label="Diese Seite verwendet Cookies, um Ihnen einen optimalen Service zu bieten." style="display: none;">
+			<h2 id="cookieConsent">Diese Seite verwendet Cookies, um Ihnen einen optimalen Service zu bieten.</h2>
+			<div id="datenschutzURL"><a target="_blank" title="zur Datenschutzerklärung" href="http://www.cc-egov.de/datenschutz">Mehr dazu in unserer Datenschutzerklärung.</a></div>
+			<button id="cookieMessageBtn" title="Cookie Hinweis ausblenden">OK</button>
+		</div>
+		<ul id="skipLinks"></ul>
+
+
+		<div id="top">
+			<span class="simpletooltip_container"><a id="logo" target="_blank" class="js-simple-tooltip" tabindex="0" href="https://www.landkreis-osnabrueck.de" aria-describedby="label_simpletooltip_hij3vle0ti"></a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_hij3vle0ti" role="tooltip" aria-hidden="true">zur Homepage</span></span>
+			
+			<button id="menuZeigen" aria-label="Menü zeigen"></button>
+			<button id="menuVerbergen" aria-label="Menü verbergen"></button>
+			<div id="search">
+				<form id="searchform" method="post" action="yw040_r.asp" aria-label="Suchen">
+					<div style="width:0px;height:0px;position:absolute;left:-100px;top:-100px;overflow:hidden" class="hidden-fields">
+					<input type="text" tabindex="-1" autocomplete="off"><input type="submit" tabindex="-1" name="p::submit" onclick=" var b=document.getElementById('submitSearchButton'); if (b!=null&amp;&amp;b.onclick!=null&amp;&amp;typeof(b.onclick) != 'undefined') {  var r = Wicket.bind(b.onclick, b)(); if (r != false) b.click(); } else { b.click(); };  return false;"></div>
+					<input type="search" class="searchtext" onchange="highlightAll(this.value);" onkeyup="highlightAll(this.value);" value="" name="ds" id="searchfield" placeholder="Suchen" aria-labelledby="submitSearchButton">
+					<input type="submit" class="searchsubmit" value="Suchen" name="p::submit" id="submitSearchButton">
+				</form>
+			</div>
+		</div>
+
+
+
+		<div id="navigation">
+			<nav id="navMenu" class="menubar" tabindex="-1" aria-label="Menüleiste" data-jumplink="Zum Menü">
+				<ul class="nav-menu js-nav-menu" id="accessible-megamenu-label-1">
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-1" role="button" aria-controls="accessible-megamenu-menu-2" aria-expanded="false" tabindex="0">Organisation</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-2" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-1">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="pa021_r.asp" data-simpletooltip-text="Kreistag" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-2" tabindex="0">Kreistag</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-2" role="tooltip" aria-hidden="true">Kreistag</span></span></li>								<li><span class="simpletooltip_container"><a href="au010_r.asp?T1=Aussch%FCsse&amp;AU=Aussch%FCsse&amp;SORTVON=0&amp;SORTBIS=30" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-3" tabindex="0">Ausschüsse</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-3" role="tooltip" aria-hidden="true"></span></span></li>								<li><span class="simpletooltip_container"><a href="au010_r.asp?T1=sonstige+Gremien&amp;AU=sonstige+Gremien&amp;SORTVON=31&amp;SORTBIS=70" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-4" tabindex="0">sonstige Gremien</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-4" role="tooltip" aria-hidden="true"></span></span></li>								<li><span class="simpletooltip_container"><a href="fr010_r.asp?T1=Fraktionen+%26+Gruppen&amp;FR=Fraktionen+%26+Gruppen&amp;SORTVON=0&amp;SORTBIS=90" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-5" tabindex="0">Fraktionen & Gruppen</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-5" role="tooltip" aria-hidden="true"></span></span></li>							</ul>
+						</div>
+					</li>
+					<li class="nav-item current">
+						<a class="parent" href="#" id="accessible-megamenu-menu-3" role="button" aria-controls="accessible-megamenu-menu-4" aria-expanded="false" tabindex="0">Sitzungen</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-4" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-3">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="si010_r.asp" data-simpletooltip-text="Sitzungen im Überblick" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-6" tabindex="0">Kalender</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-6" role="tooltip" aria-hidden="true">Sitzungen im Überblick</span></span></li>								<li class="current"><span class="simpletooltip_container"><a href="si018_r.asp" data-simpletooltip-text="Sitzungen in der Übersicht" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-7" tabindex="0">Übersicht</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-7" role="tooltip" aria-hidden="true">Sitzungen in der Übersicht</span></span></li>							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-5" role="button" aria-controls="accessible-megamenu-menu-6" aria-expanded="false" tabindex="0">Recherche</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-6" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-5">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="yw040_r.asp" data-simpletooltip-text="Volltextsuche" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-8" tabindex="0">Volltext</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-8" role="tooltip" aria-hidden="true">Volltextsuche</span></span></li>							</ul>
+						</div>
+					</li>
+				</ul>
+			</nav>
+			<nav id="navIcon" class="iconbar" tabindex="-1" aria-label="Symbolleiste" data-jumplink="Zum Symbolmenü">
+				<ul class="nav-menu js-nav-menu" id="accessible-megamenu-menu-7">
+				</ul>
+			</nav>
+		</div>
+		<div id="subnavi">
+			<nav id="path" tabindex="-1" aria-label="Sie sind hier" data-jumplink="Zur Brotkrumennavigation">
+			<ul>
+				<li>Sie sind hier:<strong><span class="breadCrumbBar"><span>Sitzungen</span><span><span aria-hidden="true"> &gt; </span><a class="disable" aria-current="location">Übersicht</a></span></span></strong> </li>
+			</ul>
+			</nav>
+		</div>
+		<main id="pageContent" tabindex="-1" aria-label="Seiteninhalt" data-jumplink="Zum Inhalt">
+			<div id="header">
+				<h1 class="title">Sitzungsübersicht</h1>
+			</div>
+				<div id="head">
+				<div class="searchFilters">
+			<form method="post" action="si018_r.asp" aria-label="Suchkriterien" name="allrissuche">
+				<input type="hidden" name="SELRFORM" value="1"/>
+					<div>
+						<div class="compFull roundedBorder">
+							<div class="expcol rs_skip rs_preserve">
+								<a href="javascript:;" data-simpletooltip-text="Zeitraum ausblenden" class="js-simple-tooltip" tabindex="0"><img src="./images/responsive/collapse.svg" alt="Reduzieren"></a>
+								<a href="javascript:;" data-simpletooltip-text="Zeitraum einblenden" class="js-simple-tooltip" tabindex="0" style="display:none;"><img src="./images/responsive/expand.svg" alt="Erweitern"></a>
+							</div>
+							<div class="collapsedDiv" style="display:none;">
+								<h2>Aktueller Zeitraum:</h2>
+								<span id="timeDesc" class="noBold">01.07.2025 - 31.07.2026</span>
+							</div>
+							<div class="search expandedDiv">
+								<legend class="expandedTitle">Zeitraum</legend>
+								<div class="row">
+									<div class="colTitle">
+										<label class="label optional-field" for="beginDateField" aria-label="von:">von:</label>
+									</div>
+									<div class="colEntry3">
+										<input type="date" aria-label="Beginn Datum auswählen" value="2025-07-01" name="beginDateField" id="beginDateField" placeholder="von:" class="customDateTextField"/>
+										<label class="label bis optional-field" for="endDateField" aria-label="bis:">bis:</label>
+										<input type="date" aria-label="Ende Datum auswählen" value="2026-07-31" name="endDateField" id="endDateField" placeholder="bis:" class="customDateTextField"/>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="compFull roundedBorder">
+							<div class="expcol rs_skip rs_preserve">
+								<a href="javascript:;" data-simpletooltip-text="Suchkriterien ausblenden" class="js-simple-tooltip" tabindex="0"><img src="./images/responsive/collapse.svg" alt="Reduzieren"></a>
+								<a href="javascript:;" data-simpletooltip-text="Suchkriterien einblenden" class="js-simple-tooltip" tabindex="0" style="display:none;"><img src="./images/responsive/expand.svg" alt="Erweitern"></a>
+							</div>
+							<div class="collapsedDiv" style="display:none;">
+								<h2>Aktuelle Suchkriterien:</h2>
+								<span id="searchDesc" class="noBold"></span>
+							</div>
+							<div class="search expandedDiv">
+								<legend class="expandedTitle">Suchkriterien</legend>
+								<div class="row">
+									<div class="colTitle">
+										<label class="label optional-field" for="selgr" aria-label="Gremium:" id="selgr-label">Gremium:</label>
+									</div>
+									<div class="colEntry3">
+										<span class="text4">
+											<select name="GRA" id="selgr" multiple="multiple">
+											</select>
+											<script>
+												$('#selgr').selectize({
+													plugins: ['remove_button','restore_classes','selectize-plugin-a11y','set_all','dropdown_header'],
+													placeholder: "Bitte wählen",
+													openOnFocus: false,
+													options: [
+													{value: 1, name: 'Kreistag des Landkreises Osnabrück', optionclass: ''},
+													{value: 8, name: 'Kreisausschuss', optionclass: ''},
+													{value: 30, name: 'Ausschuss für Finanzen und Wirtschaft', optionclass: ''},
+													{value: 9, name: 'Ausschuss für Personal und Organisation', optionclass: ''},
+													{value: 45, name: 'Ausschuss für Digitalisierung und Transformation', optionclass: ''},
+													{value: 12, name: 'Ausschuss für Soziales, Senioren und Gleichstellung', optionclass: ''},
+													{value: 18, name: 'Ausschuss für Kinder, Jugend und Familie', optionclass: ''},
+													{value: 17, name: 'Ausschuss für Bildung, Kultur und Sport', optionclass: ''},
+													{value: 11, name: 'Ausschuss für Rechnungsprüfung', optionclass: ''},
+													{value: 14, name: 'Ausschuss für Planen und Bauen', optionclass: ''},
+													{value: 15, name: 'Ausschuss für Umwelt und Energie', optionclass: ''},
+													{value: 16, name: 'Ausschuss für Gesundheit', optionclass: ''},
+													{value: 13, name: 'Ausschuss für Feuerschutz, Integration und Ordnung', optionclass: ''},
+													{value: 19, name: 'Betriebsausschuss des Eigenbetriebes Abfallwirtschaft', optionclass: ''},
+													{value: 31, name: 'AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 37, name: 'AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 32, name: 'BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück - Aufsichtsrat', optionclass: ''},
+													{value: 38, name: 'BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück - Gesellschafterversammlung', optionclass: ''},
+													{value: 102, name: 'BEVOS - Deka Fonds - Anlageausschuss', optionclass: ''},
+													{value: 33, name: 'ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 39, name: 'ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 36, name: 'Verwaltungsrat MaßArbeit kAöR', optionclass: ''},
+													{value: 34, name: 'Volkshochschule Osnabrücker Land gGmbH - Aufsichtsrat', optionclass: ''},
+													{value: 40, name: 'Volkshochschule Osnabrücker Land gGmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 35, name: 'WIGOS Wirtschaftsförderungsgesellschaft Osnabrücker Land mbH - Aufsichtsrat', optionclass: ''},
+													{value: 41, name: 'WIGOS Wirtschaftsförderungsgesellschaft Osnabrücker Land mbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 67, name: 'ITEBO GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 66, name: 'ITEBO GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 46, name: 'Agrotech Valley Forum e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 47, name: 'Alfsee GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 48, name: 'Alfsee GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 50, name: 'Augustaschacht e.V. - Beirat', optionclass: ''},
+													{value: 49, name: 'Augustaschacht e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 51, name: 'Baugenossenschaft Landkreis Osnabrück eG - Mitgliederversammlung', optionclass: ''},
+													{value: 52, name: 'Berufsakademie Holztechnik e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 55, name: 'BIQ Business- und Innovationspark Quakenbrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 54, name: 'BIQ Business- und Innovationspark Quakenbrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 110, name: 'Bündnis gegen Depressionen in Stadt und Landkreis Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 112, name: 'Bündnis Hamelner Erklärung e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 56, name: 'DEULA Freren GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 57, name: 'DIL Deutsches Institut für Lebensmitteltechnik e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 59, name: 'Euregio Zweckverband - Rat', optionclass: ''},
+													{value: 58, name: 'Euregio Zweckverband - Verbandsversammlung', optionclass: ''},
+													{value: 114, name: 'FMO Flughafen Münster/Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 113, name: 'FMO Flughafen Münster/Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 60, name: 'Gesunde Stunde e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 62, name: 'Hafen Wittlager Land GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 63, name: 'Hunte-Wasserverband Diepholz - Verbandsausschuss', optionclass: ''},
+													{value: 64, name: 'ICO InnovationsCentrum Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 65, name: 'ICO InnovationsCentrum Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 68, name: 'Kommunale Gemeinschaftsstelle für Verwaltungsmanagement (KGSt) - Mitgliederversammlung', optionclass: ''},
+													{value: 93, name: 'Kreismusikschule Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 69, name: 'Kreismusikschule Osnabrück e.V. - Vorstand', optionclass: ''},
+													{value: 103, name: 'Kreissparkasse Bersenbrück - Verwaltungsrat', optionclass: ''},
+													{value: 104, name: 'Kreissparkasse Melle - Verwaltungsrat', optionclass: ''},
+													{value: 70, name: 'Kulturschatz Bauernhof - Stiftung - Kuratorium', optionclass: ''},
+													{value: 71, name: 'Landschaftsverband Osnabrücker Land e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 73, name: 'LAUTER - Stiftung für Kinder, Jugendliche und Familien im Landkreis Osnabrück - Kuratorium', optionclass: ''},
+													{value: 74, name: 'Metropolregion Bremen-Oldenburg im Nordwesten e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 94, name: 'Naturpark Nördlicher Teutoburger Wald, Wiehengebirge, Osnabrücker Land e.V. - TERRA.vita - Mitgliederversammlung', optionclass: ''},
+													{value: 76, name: 'Naturschutzstiftung des Landkreises Osnabrück - Kuratorium', optionclass: ''},
+													{value: 95, name: 'Niedersächsische Landgesellschaft mbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 96, name: 'NLT Niedersächsischer Landkreistag - Landkreisversammlung', optionclass: ''},
+													{value: 78, name: 'oleg Osnabrücker Land-Entwicklungsgesellschaft mbH - Aufsichtsrat', optionclass: ''},
+													{value: 77, name: 'oleg Osnabrücker Land-Entwicklungsgesellschaft mbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 115, name: 'PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 79, name: 'PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 116, name: 'PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH - Kommunaler Beirat', optionclass: ''},
+													{value: 82, name: 'Regionalleitstelle Osnabrück kAöR - Beirat', optionclass: ''},
+													{value: 81, name: 'Regionalleitstelle Osnabrück kAöR - Verwaltungsrat', optionclass: ''},
+													{value: 97, name: 'Schul-IT Region Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 109, name: 'Silent Rider e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 106, name: 'Sparkasse Osnabrück - Verwaltungsrat', optionclass: ''},
+													{value: 105, name: 'Sparkassenzweckverband Osnabrück - Verbandsversammlung', optionclass: ''},
+													{value: 117, name: 'Steuerungsgruppe &quot;Medizinische Hochschule Osnabrück (HMO)&quot;', optionclass: ''},
+													{value: 84, name: 'Strukturkonferenz Osnabrück - OBE-Konferenz', optionclass: ''},
+													{value: 85, name: 'Tourismusgesellschaft Osnabrücker Land mbH - Aufsichtsrat', optionclass: ''},
+													{value: 98, name: 'Tourismusgesellschaft Osnabrücker Land mbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 99, name: 'Trägerverein Transferagentur Kommunales Bildungsmanagement Niedersachsen e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 100, name: 'Universitätsgesellschaft Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 88, name: 'Varusschlacht im Osnabrücker Land gGmbH  Museum und Park Kalkriese - Arbeitskreis Kalkriese', optionclass: ''},
+													{value: 87, name: 'Varusschlacht im Osnabrücker Land gGmbH  Museum und Park Kalkriese - Aufsichtsrat', optionclass: ''},
+													{value: 101, name: 'Verkehrsverein Stadt und Landkreis Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 91, name: 'VLO Verkehrsgesellschaft Landkreis Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 92, name: 'VLO Verkehrsgesellschaft Landkreis Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 90, name: 'Volksbund Deutsche Kriegsgräberfürsorge e.V. - Kreisvorsitz', optionclass: ''},
+													{value: 107, name: 'Wachstumsregion Hansalinie e.V. - Mitgliederversammlung', optionclass: ''}],
+													labelField: 'name',
+													searchField: 'name',
+													optionClass: 'optionclass'});
+											</script>
+										</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="colEntry4">
+								<div class="buttonRow">
+									<button type="submit" name="searchButton" id="searchButton">Anzeigen</button>
+									<button type="submit" name="cleanButton" id="cleanButton">Rücksetzen</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+					</div>
+				</div>
+				<div class="clear"></div>
+				<div id="mainContent">
+					<div class="list">
+						<table class="tree-theme-human voTable">
+							<table class="dataTable captionVisible sortable stickyHeader">
+								<caption>132 Ergebnisse </caption>
+								<thead>
+									<tr class="headers">
+										<th scope="col">Datum</th>
+										<th scope="col">Urhzeit</th>
+										<th scope="col">Sitzung</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 29.06.2026</div></td>
+										<td class="vonr"><div>15:02 - 20:53</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1540">Sitzung des Kreistages des Landkreises Osnabrück</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 29.06.2026</div></td>
+										<td class="vonr"><div>13:06 - 13:37</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 25.06.2026</div></td>
+										<td class="vonr"><div>14:00 - 15:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der WIGOS Wirtschaftsförderungsgesellschaft Osnabrücker Land mbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 24.06.2026</div></td>
+										<td class="vonr"><div>17:30</div></td>
+										<td><div>Sitzung des Aufsichtsrates der PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 23.06.2026</div></td>
+										<td class="vonr"><div>17:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der VLO Verkehrsgesellschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 23.06.2026</div></td>
+										<td class="vonr"><div>14:30</div></td>
+										<td><div>Sitzung der Gesellschafterversammlung der AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 23.06.2026</div></td>
+										<td class="vonr"><div>15:30</div></td>
+										<td><div>Sitzung der Gesellschafterversammlung der ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 22.06.2026</div></td>
+										<td class="vonr"><div>17:45 - 17:47</div></td>
+										<td><div>Sitzung des Verwaltungsrates der MaßArbeit kAöR</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 22.06.2026</div></td>
+										<td class="vonr"><div>15:06 - 17:43</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 18.06.2026</div></td>
+										<td class="vonr"><div>11:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Sparkasse Osnabrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 18.06.2026</div></td>
+										<td class="vonr"><div>15:00 - 16:27</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1568">Sitzung des Ausschusses für Bildung, Kultur und Sport</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 17.06.2026</div></td>
+										<td class="vonr"><div>15:06 - 16:38</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1600">Sitzung des Ausschusses für Finanzen und Wirtschaft</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 16.06.2026</div></td>
+										<td class="vonr"><div>16:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 15.06.2026</div></td>
+										<td class="vonr"><div>15:30</div></td>
+										<td><div>Sitzung der Gesellschafterversammlung der oleg Osnabrücker Land-Entwicklungsgesellschaft mbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 15.06.2026</div></td>
+										<td class="vonr"><div>14:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der oleg Osnabrücker Land-Entwicklungsgesellschaft mbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 11.06.2026</div></td>
+										<td class="vonr"><div>17:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 09.06.2026</div></td>
+										<td class="vonr"><div>15:05 - 15:53</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1585">Sitzung des Ausschusses für Gesundheit</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 08.06.2026</div></td>
+										<td class="vonr"><div>16:00 - 17:41</div></td>
+										<td><div>Sitzung des Aufsichtsrates der Volkshochschule Osnabrücker Land gGmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Fr, 05.06.2026</div></td>
+										<td class="vonr"><div>14:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Kreissparkasse Melle</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 04.06.2026</div></td>
+										<td class="vonr"><div>09:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Kreissparkasse Bersenbrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 04.06.2026</div></td>
+										<td class="vonr"><div>15:00 - 17:51</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1574">Sitzung des Ausschusses für Umwelt und Energie</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 03.06.2026</div></td>
+										<td class="vonr"><div>17:00</div></td>
+										<td><div>Sitzung des Aufsichtrates der Tourismusgesellschaft Osnabrücker Land mbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 03.06.2026</div></td>
+										<td class="vonr"><div>15:00</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1598">Sitzung des Ausschusses für Personal und Organisation</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 02.06.2026</div></td>
+										<td class="vonr"><div>15:01 - 16:40</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1560">Sitzung des Ausschusses für Soziales, Senioren und Gleichstellung</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 01.06.2026</div></td>
+										<td class="vonr"><div>15:04 - 17:12</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1564">Sitzung des Ausschusses für Kinder, Jugend und Familie</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 28.05.2026</div></td>
+										<td class="vonr"><div>15:06 - 17:42</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1581">Sitzung des Ausschusses für Feuerschutz, Integration und Ordnung</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 27.05.2026</div></td>
+										<td class="vonr"><div>15:05 - 17:15</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1573">Sitzung des Ausschusses für Planen und Bauen</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 26.05.2026</div></td>
+										<td class="vonr"><div>12:04 - 13:38</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 21.05.2026</div></td>
+										<td class="vonr"><div>17:00 - 22:00</div></td>
+										<td><div>Veranstaltung: Feierliche Einbürgerung</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 18.05.2026</div></td>
+										<td class="vonr"><div>16:45 - 17:40</div></td>
+										<td><div>Sitzung des Verwaltungsrates der MaßArbeit kAöR</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 18.05.2026</div></td>
+										<td class="vonr"><div>15:08 - 16:26</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 13.05.2026</div></td>
+										<td class="vonr"><div>16:00 - 17:34</div></td>
+										<td><div>Sitzung des Aufsichtsrates der BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 12.05.2026</div></td>
+										<td class="vonr"><div>16:00</div></td>
+										<td><div>Sitzung des Kuratoriums der Naturschutzstiftung des Landkreises Osnabrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 28.04.2026</div></td>
+										<td class="vonr"><div>17:30</div></td>
+										<td><div>Sitzung des Anlageausschusses des BEVOS  Deka Fonds</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 27.04.2026</div></td>
+										<td class="vonr"><div>13:06 - 14:25</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 27.04.2026</div></td>
+										<td class="vonr"><div>15:03 - 17:13</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1537">Sitzung des Kreistages des Landkreises Osnabrück</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 23.04.2026</div></td>
+										<td class="vonr"><div>17:00 - 22:00</div></td>
+										<td><div>Veranstaltung: Ehrung der Sportlerinnen und Sportler</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 22.04.2026</div></td>
+										<td class="vonr"><div>15:00 - 18:15</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1571">Sitzung des Ausschusses für Planen und Bauen</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 20.04.2026</div></td>
+										<td class="vonr"><div>15:00 - 17:05</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1567">Sitzung des Ausschusses für Bildung, Kultur und Sport</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 16.04.2026</div></td>
+										<td class="vonr"><div>16:30</div></td>
+										<td><div>Sitzung des Aufsichtsrates der ICO InnovationsCentrum Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 15.04.2026</div></td>
+										<td class="vonr"><div>18:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der Hafen Wittlager Land GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 09.04.2026</div></td>
+										<td class="vonr"><div>10:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der Varusschlacht im Osnabrücker Land gGmbH  Museum und Park Kalkriese</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 09.04.2026</div></td>
+										<td class="vonr"><div>16:00 - 17:31</div></td>
+										<td><div>Sitzung des Aufsichtsrates der AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 30.03.2026</div></td>
+										<td class="vonr"><div>14:30</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Kreissparkasse Melle</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Fr, 27.03.2026</div></td>
+										<td class="vonr"><div>15:30</div></td>
+										<td><div>Sitzung des Rates des Euregio Zweckverbandes</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 12.03.2026</div></td>
+										<td class="vonr"><div>16:00</div></td>
+										<td><div>Sitzung des Kuratoriums der LAUTER - Stiftung für Kinder, Jugendliche und Familien im Landkreis Osnabrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 11.03.2026</div></td>
+										<td class="vonr"><div>18:00</div></td>
+										<td><div>Veranstaltung: Naturschutzpreisvergabe</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 11.03.2026</div></td>
+										<td class="vonr"><div>17:00</div></td>
+										<td><div>Sitzung der Gesellschafterversammlung der Alfsee GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 10.03.2026</div></td>
+										<td class="vonr"><div>15:30</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 09.03.2026</div></td>
+										<td class="vonr"><div>15:10 - 17:52</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1521">Sitzung des Kreistages des Landkreises Osnabrück</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 04.03.2026</div></td>
+										<td class="vonr"><div>09:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Kreissparkasse Bersenbrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 04.03.2026</div></td>
+										<td class="vonr"><div>17:30</div></td>
+										<td><div>Sitzung des Aufsichtsrates der PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 02.03.2026</div></td>
+										<td class="vonr"><div>15:05 - 17:01</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 26.02.2026</div></td>
+										<td class="vonr"><div>15:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Sparkasse Osnabrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 25.02.2026</div></td>
+										<td class="vonr"><div>17:00 - 20:00</div></td>
+										<td><div>Veranstaltung: Iftar/Fastenbrechen</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 25.02.2026</div></td>
+										<td class="vonr"><div>15:06 - 16:55</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1519">Sitzung des Ausschusses für Finanzen und Wirtschaft</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 19.02.2026</div></td>
+										<td class="vonr"><div>16:00</div></td>
+										<td><div>Sitzung des Kuratoriums der Naturschutzstiftung des Landkreises Osnabrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 18.02.2026</div></td>
+										<td class="vonr"><div>15:10 - 17:33</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1517">Sitzung des Ausschusses für Personal und Organisation</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 17.02.2026</div></td>
+										<td class="vonr"><div>15:00 - 16:21</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1512">Sitzung des Betriebsausschusses des Eigenbetriebes Abfallwirtschaft</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 16.02.2026</div></td>
+										<td class="vonr"><div>15:06 - 16:08</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 12.02.2026</div></td>
+										<td class="vonr"><div>15:06 - 17:59</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1527">Sitzung des Ausschusses für Planen und Bauen</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 11.02.2026</div></td>
+										<td class="vonr"><div>15:02 - 16:43</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1514">Sitzung des Ausschusses für Soziales, Senioren und Gleichstellung</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 10.02.2026</div></td>
+										<td class="vonr"><div>15:04 - 18:01</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1513">Sitzung des Ausschusses für Feuerschutz, Integration und Ordnung</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 09.02.2026</div></td>
+										<td class="vonr"><div>15:03 - 15:45</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1516">Sitzung des Ausschusses für Rechnungsprüfung</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Fr, 06.02.2026</div></td>
+										<td class="vonr"><div>15:03 - 16:16</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1511">Sitzung des Ausschusses für Gesundheit</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 05.02.2026</div></td>
+										<td class="vonr"><div>15:03 - 17:02</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1510">Sitzung des Ausschusses für Kinder, Jugend und Familie</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 04.02.2026</div></td>
+										<td class="vonr"><div>15:06 - 17:29</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1509">Sitzung des Ausschusses für Umwelt und Energie</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Fr, 30.01.2026</div></td>
+										<td class="vonr"><div>17:30</div></td>
+										<td><div>Veranstaltung: Neujahrsempfang</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 29.01.2026</div></td>
+										<td class="vonr"><div>15:05 - 17:06</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1508">Sitzung des Ausschusses für Bildung, Kultur und Sport</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 28.01.2026</div></td>
+										<td class="vonr"><div>15:02 - 17:11</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1507">Sitzung des Ausschusses für Digitalisierung und Transformation</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 19.01.2026</div></td>
+										<td class="vonr"><div>15:00</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 07.01.2026</div></td>
+										<td class="vonr"><div>14:00</div></td>
+										<td><div>Veranstaltung: Informationsnachmittag mit der Politik</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Fr, 19.12.2025</div></td>
+										<td class="vonr"><div>15:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Sparkasse Osnabrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 18.12.2025</div></td>
+										<td class="vonr"><div></div></td>
+										<td><div>Sitzung der Gesellschafterversammlung der ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 18.12.2025</div></td>
+										<td class="vonr"><div>14:00</div></td>
+										<td><div>Sitzung der Gesellschafterversammlung der AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 17.12.2025</div></td>
+										<td class="vonr"><div>16:00 - 17:15</div></td>
+										<td><div>Sitzung des Aufsichtsrates der WIGOS Wirtschaftsförderungsgesellschaft Osnabrücker Land mbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 15.12.2025</div></td>
+										<td class="vonr"><div>15:00 - 19:32</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1388">Sitzung des Kreistages des Landkreises Osnabrück</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 15.12.2025</div></td>
+										<td class="vonr"><div>13:04 - 13:20</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Fr, 12.12.2025</div></td>
+										<td class="vonr"><div>14:30</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Kreissparkasse Melle</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 11.12.2025</div></td>
+										<td class="vonr"><div>16:00 - 18:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 10.12.2025</div></td>
+										<td class="vonr"><div>17:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der VLO Verkehrsgesellschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 09.12.2025</div></td>
+										<td class="vonr"><div>16:00 - 18:26</div></td>
+										<td><div>Sitzung des Aufsichtsrates der AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 08.12.2025</div></td>
+										<td class="vonr"><div>16:35 - 17:35</div></td>
+										<td><div>Sitzung des Verwaltungsrates der MaßArbeit kAöR</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 08.12.2025</div></td>
+										<td class="vonr"><div>15:05 - 16:22</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Fr, 05.12.2025</div></td>
+										<td class="vonr"><div>11:00</div></td>
+										<td><div>Sitzung der Mitgliederversammlung des Kreismusikschule Osnabrück e.V.</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Fr, 05.12.2025</div></td>
+										<td class="vonr"><div>10:00</div></td>
+										<td><div>Sitzung des Vorstandes des Kreismusikschule Osnabrück e.V.</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 03.12.2025</div></td>
+										<td class="vonr"><div>09:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Kreissparkasse Bersenbrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 03.12.2025</div></td>
+										<td class="vonr"><div>15:01 - 16:31</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1406">Sitzung des Ausschusses für Bildung, Kultur und Sport</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 02.12.2025</div></td>
+										<td class="vonr"><div>15:05 - 18:06</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1417">Sitzung des Ausschusses für Planen und Bauen</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 01.12.2025</div></td>
+										<td class="vonr"><div>15:04 - 15:13</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1408">Sitzung des Ausschusses für Rechnungsprüfung</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 01.12.2025</div></td>
+										<td class="vonr"><div>17:00 - 19:00</div></td>
+										<td><div>Veranstaltung:Online-HWL-Infoveranstaltung für alle Kreistagsabgeordneten</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Fr, 28.11.2025</div></td>
+										<td class="vonr"><div>15:07 - 18:00</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1414">Sitzung des Ausschusses für Feuerschutz, Integration und Ordnung</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 27.11.2025</div></td>
+										<td class="vonr"><div>16:00 - 17:02</div></td>
+										<td><div>Sitzung des Aufsichtsrates der ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 27.11.2025</div></td>
+										<td class="vonr"><div>16:00 - 17:02</div></td>
+										<td><div>Sitzung des Aufsichtsrates der ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 27.11.2025</div></td>
+										<td class="vonr"><div>15:03 - 16:31</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1428">Sitzung des Ausschusses für Finanzen und Wirtschaft</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 26.11.2025</div></td>
+										<td class="vonr"><div>15:33 - 16:21</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1615">Sitzung des Ausschusses für Personal und Organisation</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 26.11.2025</div></td>
+										<td class="vonr"><div>18:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der Hafen Wittlager Land GmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 26.11.2025</div></td>
+										<td class="vonr"><div>10:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der Varusschlacht im Osnabrücker Land gGmbH  Museum und Park Kalkriese</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 24.11.2025</div></td>
+										<td class="vonr"><div>16:00 - 17:42</div></td>
+										<td><div>Sitzung des Aufsichtsrates der Volkshochschule Osnabrücker Land gGmbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Fr, 21.11.2025</div></td>
+										<td class="vonr"><div>15:30</div></td>
+										<td><div>Sitzung der Verbandsversammlung des Euregio Zweckverbandes</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 20.11.2025</div></td>
+										<td class="vonr"><div>15:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Sparkasse Osnabrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 20.11.2025</div></td>
+										<td class="vonr"><div>15:04 - 16:26</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1431">Sitzung des Ausschusses für Gesundheit</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 18.11.2025</div></td>
+										<td class="vonr"><div>15:00 - 18:07</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1420">Sitzung des Ausschusses für Umwelt und Energie</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 17.11.2025</div></td>
+										<td class="vonr"><div>15:03 - 16:33</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1400">Sitzung des Ausschusses für Soziales, Senioren und Gleichstellung</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 10.11.2025</div></td>
+										<td class="vonr"><div>15:07 - 17:00</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 06.11.2025</div></td>
+										<td class="vonr"><div>14:00</div></td>
+										<td><div>Sitzung des Aufsichtsrates der oleg Osnabrücker Land-Entwicklungsgesellschaft mbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 06.11.2025</div></td>
+										<td class="vonr"><div>15:00</div></td>
+										<td><div>Sitzung der Gesellschafterversammlung der oleg Osnabrücker Land-Entwicklungsgesellschaft mbH</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 06.11.2025</div></td>
+										<td class="vonr"><div>17:00 - 18:42</div></td>
+										<td><div>Sitzung des Anlageausschusses des BEVOS  Deka Fonds</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 05.11.2025</div></td>
+										<td class="vonr"><div>15:07 - 15:45</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1407">Sitzung des Ausschusses für Rechnungsprüfung</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 03.11.2025</div></td>
+										<td class="vonr"><div>17:00</div></td>
+										<td><div>Sitzung des Kuratoriums der LAUTER - Stiftung für Kinder, Jugendliche und Familien im Landkreis Osnabrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 28.10.2025</div></td>
+										<td class="vonr"><div>17:02 - 19:31</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1594">Sitzung des Ausschusses für Planen und Bauen</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 09.10.2025</div></td>
+										<td class="vonr"><div>15:04 - 17:29</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1553">Sitzung des Ausschusses für Bildung, Kultur und Sport</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 08.10.2025</div></td>
+										<td class="vonr"><div>16:00</div></td>
+										<td><div>Sitzung des Kuratoriums der Naturschutzstiftung des Landkreises Osnabrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 02.10.2025</div></td>
+										<td class="vonr"><div>16:00 - 17:50</div></td>
+										<td><div>Sitzung des Aufsichtsrates der BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 01.10.2025</div></td>
+										<td class="vonr"><div>18:00 - 19:45</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1555">gem. Sitzung des Ausschusses für Gesundheit des Landkreises Osnabrück und des Sozial- und Gesundheitsausschusses der Stadt Osnabrück</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mo, 29.09.2025</div></td>
+										<td class="vonr"><div>13:04 - 13:45</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 29.09.2025</div></td>
+										<td class="vonr"><div>15:03 - 19:35</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1385">Sitzung des Kreistages des Landkreises Osnabrück</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Fr, 26.09.2025</div></td>
+										<td class="vonr"><div>14:30</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Kreissparkasse Melle</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 22.09.2025</div></td>
+										<td class="vonr"><div>15:09 - 18:14</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 18.09.2025</div></td>
+										<td class="vonr"><div>15:04 - 17:55</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1427">Sitzung des Ausschusses für Finanzen und Wirtschaft</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 17.09.2025</div></td>
+										<td class="vonr"><div>09:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Kreissparkasse Bersenbrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 16.09.2025</div></td>
+										<td class="vonr"><div>15:05 - 18:30</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1416">Sitzung des Ausschusses für Planen und Bauen</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 11.09.2025</div></td>
+										<td class="vonr"><div>15:00 - 17:30</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1402">Sitzung des Ausschusses für Kinder, Jugend und Familie</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Mi, 10.09.2025</div></td>
+										<td class="vonr"><div>15:04 - 16:30</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1399">Sitzung des Ausschusses für Soziales, Senioren und Gleichstellung</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Di, 09.09.2025</div></td>
+										<td class="vonr"><div>15:00 - 16:30</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1423">Sitzung des Ausschusses für Personal und Organisation</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 09.09.2025</div></td>
+										<td class="vonr"><div>17:00</div></td>
+										<td><div>Sitzung der Verbandsversammlung des Sparkassenzweckverbandes Osnabrück</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Do, 04.09.2025</div></td>
+										<td class="vonr"><div>15:00</div></td>
+										<td><div>Sitzung des Verwaltungsrates der Sparkasse Osnabrück</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Do, 28.08.2025</div></td>
+										<td class="vonr"><div>15:00</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1554">Sitzung des Ausschusses für Umwelt und Energie</a></div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mi, 27.08.2025</div></td>
+										<td class="vonr"><div>15:06 - 17:46</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1413">Sitzung des Ausschusses für Feuerschutz, Integration und Ordnung</a></div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 26.08.2025</div></td>
+										<td class="vonr"><div>16:00 - 17:43</div></td>
+										<td><div>Sitzung des Aufsichtsrates der Volkshochschule Osnabrücker Land gGmbH</div></td>
+									</tr>
+									<tr class="odd">
+										<td class="vonr"><div>Mo, 25.08.2025</div></td>
+										<td class="vonr"><div>15:08 - 16:47</div></td>
+										<td><div>Sitzung des Kreisausschusses</div></td>
+									</tr>
+									<tr class="even">
+										<td class="vonr"><div>Di, 19.08.2025</div></td>
+										<td class="vonr"><div>15:01 - 16:38</div></td>
+										<td><div><a href="to010_r.asp?SILFDNR=1405">Sitzung des Ausschusses für Bildung, Kultur und Sport</a></div></td>
+									</tr>
+								</tbody>
+							</table>
+						</table>
+					</div>
+				</div>
+
+		</main>
+		<div id="footer">
+			<span><a target="_blank" title="zur Datenschutzerklärung" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/datenschutz">Datenschutz</a></span>
+
+			<span class="paging_separator">|</span>
+
+			<span><a target="_blank" title="zum Impressum" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/impressum-und-oeffnungszeiten">Impressum</a></span>
+
+			<span class="paging_separator">|</span>
+
+			<span><a target="_blank" title="zum Kontaktformular" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/kontakt">Kontakt</a></span>
+
+
+			<span class="simpletooltip_container nachoben">
+				<button id="backToTop" class="js-simple-tooltip" title="nach oben"></button>
+			</span>
+		</div>
+
+	</div>
+
+</body>
+</html>

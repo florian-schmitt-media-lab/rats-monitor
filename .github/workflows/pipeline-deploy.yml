@@ -1,0 +1,224 @@
+# Die Pipeline-Images auf den Stand von `main` bringen.
+#
+# WARUM ES DIESEN WORKFLOW GIBT (2026-08-13): Das Frontend deployt sich seit je
+# selbst (Vercel-Git-Integration), die Python-Pipeline nicht. Wer pushte, sah die
+# Website sich ändern und hielt den Rest für live. Am 2026-08-13 lief der
+# stündliche Job deshalb mit einem Image vom 06.08.: Bohmtes Fraktionen, die
+# `kommune`-Heilung und die Audit-Drift-Meldung waren gemerged, getestet und
+# wirkungslos. Ein `gcloud run jobs execute` fährt das zuletzt gebaute Image,
+# nicht den Repo-Stand — das sieht man dem erfolgreichen Lauf nicht an.
+#
+# ALLE DREIZEHN ZIELE TEILEN EIN IMAGE. Das Dockerfile kopiert nur `*.py`; welcher
+# Job welches Skript fährt, entscheidet der Command-Override an Cloud Run. Also
+# wird EINMAL gebaut und vierzehnmal nur der Image-Zeiger umgesetzt. `--image` allein
+# lässt Env, Command, Timeout und Service-Account unangetastet — die Setup-
+# Skripte bleiben die Wahrheit für alles andere.
+#
+# KEIN LANGLEBIGER SCHLÜSSEL: Die Anmeldung läuft über Workload Identity
+# Federation. Der Provider akzeptiert nur Tokens aus genau diesem Repo
+# (attribute-condition), der Dienstkonto-Umfang ist eng: Images schreiben,
+# Cloud Run verwalten, als Laufzeit-SA auftreten. Kein Storage-Zugriff — der
+# private Feedback-Bucket trägt PII und geht CI nichts an.
+
+name: Pipeline deployen
+
+on:
+  # Nur von Hand: Im offenen Repository gibt es kein Ziel-Projekt, ein Push
+  # darf nichts deployen. In einer eigenen Umgebung den push-Trigger ergänzen.
+  workflow_dispatch:
+
+# Zwei Pushes kurz hintereinander: der ältere Lauf wird abgebrochen, sonst
+# überholt er den neueren und setzt den Image-Zeiger zurück.
+concurrency:
+  group: pipeline-deploy
+  cancel-in-progress: true
+
+env:
+  PROJEKT: example-gcp-project
+  REGION: europe-west3
+  IMAGE: europe-west3-docker.pkg.dev/example-gcp-project/cloud-run-source-deploy/ratsmonitor-pipeline
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Abhängigkeiten
+        # pytest steht bewusst nicht in requirements.txt: es gehört nicht ins
+        # Laufzeit-Image.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r pipeline/requirements.txt pytest
+      - name: Testsuite
+        working-directory: pipeline
+        run: pytest -q
+
+  deploy:
+    # Rote Tests deployen nicht. Das ist der einzige Zweck der Reihenfolge:
+    # der stündliche Job ist Produktion, ein kaputter Scraper fällt erst Stunden
+    # später auf.
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # für Workload Identity Federation
+    env:
+      # Die vierzehn Ziele an EINER Stelle: Umsetzen und Gegenprobe lesen
+      # dieselbe Liste. Zwei Kopien liefen sonst still auseinander, und ein
+      # Ziel, das nur in der ersten steht, würde nie gegengeprüft.
+      ZIEL_JOBS: >-
+        ratsmonitor-incremental ratsmonitor-nachlauf
+        ratsmonitor-ocr
+        ratsmonitor-fulltext-rebuild ratsmonitor-personen
+        ratsmonitor-sitzungen ratsmonitor-abo-lauf
+        ratsmonitor-analytics ratsmonitor-posthog
+        ratsmonitor-nutzungsmail ratsmonitor-kalttest
+        ratsmonitor-gremien-abo-lauf ratsmonitor-storyalarm-lauf
+      ZIEL_DIENSTE: >-
+        ratsmonitor-search ratsmonitor-abo
+      # 0 = Notschalter: ein Ziel nach dem anderen, wie bis 2026-09-28.
+      DEPLOY_PARALLEL: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/000000000000/locations/global/workloadIdentityPools/github/providers/github
+          service_account: github-deployer@example-gcp-project.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Image bauen und schieben
+        run: |
+          gcloud auth configure-docker europe-west3-docker.pkg.dev --quiet
+          docker build -t "$IMAGE:${GITHUB_SHA}" -t "$IMAGE:latest" .
+          docker push "$IMAGE:${GITHUB_SHA}"
+          docker push "$IMAGE:latest"
+
+      - name: Jobs und Dienste auf das neue Image zeigen lassen
+        # Parallel: vierzehn `update`-Aufrufe warten sonst nacheinander je
+        # 20 bis 40 s auf Cloud Run. Jedes Ziel schreibt in sein eigenes Log;
+        # ausgegeben wird erst nach dem Warten, in der Reihenfolge der Liste
+        # und je Ziel in seiner eigenen Gruppe. JEDER Exit-Code wird
+        # eingesammelt (`wait PID || rc=$?`, damit `set -e` nicht beim ersten
+        # Fehler abbricht und die übrigen Ergebnisse verschluckt). Ein
+        # gescheitertes Ziel bekommt danach genau einen zweiten, seriellen
+        # Versuch (`update --image` ist idempotent); scheitert auch der, ist
+        # der Schritt rot.
+        run: |
+          set -euo pipefail
+          # Das Token einmal vorab holen. Sonst frischen vierzehn gcloud-
+          # Prozesse gleichzeitig dasselbe Token auf und schreiben gleichzeitig
+          # in gclouds SQLite-Cache. Scheitert das, zeigt es der erste echte
+          # Aufruf deutlicher; hier nur kein Abbruch.
+          gcloud auth print-access-token > /dev/null 2>&1 || true
+          LOGS="$(mktemp -d)"
+          ZIELE=()
+          for J in $ZIEL_JOBS; do ZIELE+=("jobs $J"); done
+          for S in $ZIEL_DIENSTE; do ZIELE+=("services $S"); done
+          PIDS=()
+          RCS=()
+          for i in "${!ZIELE[@]}"; do
+            read -r ART NAME <<< "${ZIELE[$i]}"
+            gcloud run "$ART" update "$NAME" --image "$IMAGE:${GITHUB_SHA}" \
+              --region "$REGION" --project "$PROJEKT" > "$LOGS/$i.log" 2>&1 &
+            PIDS[i]=$!
+            if [ "${DEPLOY_PARALLEL:-1}" = "0" ]; then
+              RC=0; wait "${PIDS[$i]}" || RC=$?; RCS[i]=$RC
+            fi
+          done
+          if [ "${DEPLOY_PARALLEL:-1}" != "0" ]; then
+            for i in "${!ZIELE[@]}"; do
+              RC=0; wait "${PIDS[$i]}" || RC=$?; RCS[i]=$RC
+            done
+          fi
+          for i in "${!ZIELE[@]}"; do
+            if [ "${RCS[$i]}" -ne 0 ]; then
+              read -r ART NAME <<< "${ZIELE[$i]}"
+              echo "--- zweiter Versuch nach Exit ${RCS[$i]} ---" >> "$LOGS/$i.log"
+              RC=0
+              gcloud run "$ART" update "$NAME" --image "$IMAGE:${GITHUB_SHA}" \
+                --region "$REGION" --project "$PROJEKT" >> "$LOGS/$i.log" 2>&1 || RC=$?
+              RCS[i]=$RC
+            fi
+          done
+          FEHLER=0
+          for i in "${!ZIELE[@]}"; do
+            read -r ART NAME <<< "${ZIELE[$i]}"
+            echo "::group::$NAME"
+            cat "$LOGS/$i.log"
+            echo "::endgroup::"
+            if [ "${RCS[$i]}" -ne 0 ]; then
+              echo "::error::$NAME: gcloud run $ART update endete mit Exit ${RCS[$i]}"
+              FEHLER=1
+            fi
+          done
+          exit $FEHLER
+
+      - name: Gegenprobe — trägt wirklich jedes Ziel den neuen Stand?
+        # Ohne diesen Schritt wäre ein teilweise durchgelaufener Deploy ein
+        # grüner Haken. Genau diese Sorte stiller Halbwahrheit hat den Workflow
+        # ausgelöst. Die vierzehn `describe` laufen parallel wie die Updates;
+        # ein Ziel, dessen `describe` scheitert, zählt wie ein altes Image:
+        # ohne Beleg kein grüner Haken.
+        run: |
+          set -euo pipefail
+          ERG="$(mktemp -d)"
+          ZIELE=()
+          for J in $ZIEL_JOBS; do ZIELE+=("jobs $J"); done
+          for S in $ZIEL_DIENSTE; do ZIELE+=("services $S"); done
+          PIDS=()
+          for i in "${!ZIELE[@]}"; do
+            read -r ART NAME <<< "${ZIELE[$i]}"
+            if [ "$ART" = jobs ]; then
+              FELD="spec.template.spec.template.spec.containers[0].image"
+            else
+              FELD="spec.template.spec.containers[0].image"
+            fi
+            gcloud run "$ART" describe "$NAME" --region "$REGION" --project "$PROJEKT" \
+              --format="value($FELD)" > "$ERG/$i.ist" 2> "$ERG/$i.err" &
+            PIDS[i]=$!
+            if [ "${DEPLOY_PARALLEL:-1}" = "0" ]; then
+              RC=0; wait "${PIDS[$i]}" || RC=$?; echo "$RC" > "$ERG/$i.rc"
+            fi
+          done
+          if [ "${DEPLOY_PARALLEL:-1}" != "0" ]; then
+            for i in "${!ZIELE[@]}"; do
+              RC=0; wait "${PIDS[$i]}" || RC=$?; echo "$RC" > "$ERG/$i.rc"
+            done
+          fi
+          # Ein gescheitertes `describe` einmal seriell wiederholen: es liest
+          # nur, und ein Schluckauf der Parallelität soll keinen Deploy rot
+          # färben, der in Wahrheit vollständig ist.
+          for i in "${!ZIELE[@]}"; do
+            if [ "$(cat "$ERG/$i.rc")" -ne 0 ]; then
+              read -r ART NAME <<< "${ZIELE[$i]}"
+              if [ "$ART" = jobs ]; then
+                FELD="spec.template.spec.template.spec.containers[0].image"
+              else
+                FELD="spec.template.spec.containers[0].image"
+              fi
+              RC=0
+              gcloud run "$ART" describe "$NAME" --region "$REGION" --project "$PROJEKT" \
+                --format="value($FELD)" > "$ERG/$i.ist" 2> "$ERG/$i.err" || RC=$?
+              echo "$RC" > "$ERG/$i.rc"
+            fi
+          done
+          FEHLT=0
+          for i in "${!ZIELE[@]}"; do
+            read -r ART NAME <<< "${ZIELE[$i]}"
+            RC="$(cat "$ERG/$i.rc")"
+            IST="$(cat "$ERG/$i.ist")"
+            if [ "$RC" -ne 0 ]; then
+              echo "FEHLER $NAME -> describe Exit $RC: $(cat "$ERG/$i.err")"
+              FEHLT=1
+              continue
+            fi
+            case "$IST" in *"${GITHUB_SHA}"*) echo "ok   $NAME";; *) echo "ALT  $NAME -> $IST"; FEHLT=1;; esac
+          done
+          exit $FEHLT

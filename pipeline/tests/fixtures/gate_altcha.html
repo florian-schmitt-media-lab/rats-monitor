@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Zugriff pruefen</title>
+  <script async defer src="/public/_gate/assets/altcha.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>Zugriff pruefen</h1>
+      <p>Zum Schutz vor automatisierten Zugriffen ist die folgende Pruefung einmalig notwendig.</p>
+      <form id="gateForm" method="post" action="/public/_gate/verify">
+        <altcha-widget challengeurl="/public/_gate/challenge" language="de" hidelogo hidefooter></altcha-widget>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

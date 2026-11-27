@@ -1,0 +1,92 @@
+[
+  {
+    "snippet": "Anwesend: Meyer, Schulze, Probst …",
+    "nachname": "Probst",
+    "erwartet": "anwesenheit",
+    "warum": "Schlüsselwort 'Anwesend' plus reine Namensaufzählung — der Lehrbuchfall einer Anwesenheitsliste (auch Plan C1)."
+  },
+  {
+    "snippet": "Herr Meyer bemängelt, dass die Anwesenheit nicht vollständig protokolliert wurde.",
+    "nachname": "Meyer",
+    "erwartet": "inhalt",
+    "warum": "Das finite Verb 'bemängelt' schlägt das Listen-Schlüsselwort 'Anwesenheit': ein Satz über die Anwesenheit ist keine Anwesenheitsliste."
+  },
+  {
+    "snippet": "…Seidel, Jens Kramer, Petra Kranz, Uwe Lorenzen, Doris Meyer zu Kampe…",
+    "nachname": "Meyer",
+    "erwartet": "anwesenheit",
+    "warum": "Snippet in der Form des Such-Service (Finanzausschuss): komma-getrennte Namensaufzählung ohne jedes Schlüsselwort — allein die Großschreib-Dichte trägt die Entscheidung."
+  },
+  {
+    "snippet": "Anwesend: Meyer, Schulze, Probst. Im weiteren Verlauf erläutert der Bürgermeister ausführlich, dass die Sanierung der Schule in diesem Jahr nicht mehr beginnen kann und die Mittel übertragen werden sollen.",
+    "nachname": "Meyer",
+    "erwartet": "anwesenheit",
+    "warum": "Auf die Anwesenheitsliste folgt im Protokoll sofort der Fließtext. Geurteilt wird über das Fenster UM den Namen, sonst machten die Verben des Folgesatzes den Listen-Namen zur inhaltlichen Nennung."
+  },
+  {
+    "snippet": "\u0001Meyer\u0002, Schulze, Kramer, Lange…Vogt",
+    "nachname": "Meyer",
+    "erwartet": "anwesenheit",
+    "warum": "Snippet in Roh-Form des Such-Service: Marker \\u0001/\\u0002 um den Treffer, Auslassungspunkte als Fuge. Erst nach dem Bereinigen sind es fünf Wörter — ungereinigt bliebe die Namensliste unter der Mindestwortzahl und fiele als 'inhalt' durch."
+  },
+  {
+    "snippet": "Frau Probst weist darauf hin, dass eine Verzögerung die Förderfähigkeit gefährden könne.",
+    "nachname": "Probst",
+    "erwartet": "inhalt",
+    "warum": "Echter Satz mit finitem Verb ('weist'), viel Kleingeschriebenes — die inhaltliche Nennung schlechthin (auch Plan C1)."
+  },
+  {
+    "snippet": "Entschuldigt: Frau Probst, Herr Meyer",
+    "nachname": "Probst",
+    "erwartet": "anwesenheit",
+    "warum": "Entschuldigt-Zeile: Schlüsselwort plus reine Namen, kein Verb (auch Plan C1)."
+  },
+  {
+    "snippet": "…Neubau Meyer Straße…",
+    "nachname": "Meyer",
+    "erwartet": "inhalt",
+    "warum": "Grenzfall kurzes Snippet: unter der Mindestwortzahl ist die Großschreib-Dichte kein Beleg. Im Zweifel 'inhalt', weil der Inhalts-Bereich der prominentere ist (auch Plan C1)."
+  },
+  {
+    "snippet": "Anwesend: Probst, Wehlt, Kramer, Lange, Vogt",
+    "nachname": "Probst",
+    "erwartet": "anwesenheit",
+    "warum": "Wächter für die ORIGINAL-Schreibung: auf kleingeschriebenem Text hielte die Endungs-Regel 'probst' und 'wehlt' für Verben und stufte die Liste als Satz herab."
+  },
+  {
+    "snippet": "Frau Probst berichtet über den Sachstand der Planung.",
+    "nachname": "Probst",
+    "erwartet": "inhalt",
+    "warum": "Kein Schlüsselwort, aber 'berichtet' greift über die Endungs-Regel — sie muss auch Verben außerhalb der festen Liste fangen."
+  },
+  {
+    "snippet": "Anwesend: Meyer, Schulze, Probst, Kramer, Lange",
+    "nachname": "Probst",
+    "erwartet": "anwesenheit",
+    "warum": "Längere Anwesenheitsliste; der Name steht mitten drin, das Fenster erwischt nur Nachbarnamen."
+  },
+  {
+    "snippet": "Die Vorsitzende Probst fragt nach dem Zeitplan.",
+    "nachname": "Probst",
+    "erwartet": "inhalt",
+    "warum": "Kurzer Satz mit hoher Großschreib-Dichte: das Verb 'fragt' muss die Dichte überstimmen, sonst verschwände eine Wortmeldung im eingeklappten Bereich."
+  },
+  {
+    "snippet": "…Karin Weber Ortsratsmitglied SPD Lukas Brandt Ortsratsmitglied Grüne Ines Hoffmann…",
+    "nachname": "Brandt",
+    "erwartet": "anwesenheit",
+    "warum": "Mitgliederliste ohne jedes Komma und ohne das Wort 'anwesend'. Reine Zeichen-Statistik reicht hier nicht, die Rollenbezeichnung schon."
+  },
+  {
+    "snippet": "Der Bürgermeister berichtet, dass Herr Brandt die Verwaltung um Auskunft gebeten hat.",
+    "nachname": "Brandt",
+    "erwartet": "inhalt",
+    "warum": "'Verwaltung' und 'Bürgermeister' stehen bewusst NICHT in der Rollenliste: sie kommen genauso im Fließtext vor."
+  },
+  {
+    "snippet": "…Ratsmitglieder Frau Weber Herr Brandt Herr Lindner Schriftführer Herr Meyer…",
+    "nachname": "Brandt",
+    "erwartet": "anwesenheit",
+    "warum": "Zweite Rollen-Variante ohne Kommas."
+  }
+]

@@ -1,0 +1,465 @@
+
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de">
+<head>
+
+	<link rel="stylesheet" href="./conf/styles/defaults/responsive/styles.css" />
+	<link rel="stylesheet" href="./conf/styles/defaults/responsive/selectize.css" />
+	
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>ALLRIS - Kalender</title>
+	<link rel="shortcut icon" type="image/x-icon" href="./images/ALLRIS.ico" />
+	<meta name="description" content="3.9.5 (240514m)" />
+	<meta name="infoID" content=" 33.3950002.0" />
+	<meta name="language" content="de" />
+	<meta name="keywords" content="Ratsinformationssystem, Ratsinfo, Sitzungsdienst, ALLRIS" />
+	<meta name="classification" content="Government" />
+	<meta name="rating" content="Safe For Kids" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="text/javascript" src="./opt/scripting/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="./opt/scripting/jquery-accessibleMegaMenu.js"></script>
+    <script type="text/javascript" src="./opt/scripting/trap-focus.js"></script>
+	<script type="text/javascript" charset="UTF-8" src="./opt/scripting/selectize.js"></script>
+	<script type="text/javascript" src="./opt/scripting/selectize-plugin-a11y.js"></script>
+    <script type="text/javascript" src="./opt/scripting/allrisnet.js"></script>
+</head>
+
+<body onload="highlightInitalFromSearchfield();" style="overflow: visible; position: relative;">
+	<div id="allris" class="si010 normal">
+		<div id="cookieDialog" class="cookie-message" role="dialog" aria-label="Diese Seite verwendet Cookies, um Ihnen einen optimalen Service zu bieten." style="display: none;">
+			<h2 id="cookieConsent">Diese Seite verwendet Cookies, um Ihnen einen optimalen Service zu bieten.</h2>
+			<div id="datenschutzURL"><a target="_blank" title="zur Datenschutzerklärung" href="http://www.cc-egov.de/datenschutz">Mehr dazu in unserer Datenschutzerklärung.</a></div>
+			<button id="cookieMessageBtn" title="Cookie Hinweis ausblenden">OK</button>
+		</div>
+		<ul id="skipLinks"></ul>
+
+
+		<div id="top">
+			<span class="simpletooltip_container"><a id="logo" target="_blank" class="js-simple-tooltip" tabindex="0" href="https://www.landkreis-osnabrueck.de" aria-describedby="label_simpletooltip_hij3vle0ti"></a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_hij3vle0ti" role="tooltip" aria-hidden="true">zur Homepage</span></span>
+			
+			<button id="menuZeigen" aria-label="Menü zeigen"></button>
+			<button id="menuVerbergen" aria-label="Menü verbergen"></button>
+			<div id="search">
+				<form id="searchform" method="post" action="yw040_r.asp" aria-label="Suchen">
+					<div style="width:0px;height:0px;position:absolute;left:-100px;top:-100px;overflow:hidden" class="hidden-fields">
+					<input type="text" tabindex="-1" autocomplete="off"><input type="submit" tabindex="-1" name="p::submit" onclick=" var b=document.getElementById('submitSearchButton'); if (b!=null&amp;&amp;b.onclick!=null&amp;&amp;typeof(b.onclick) != 'undefined') {  var r = Wicket.bind(b.onclick, b)(); if (r != false) b.click(); } else { b.click(); };  return false;"></div>
+					<input type="search" class="searchtext" onchange="highlightAll(this.value);" onkeyup="highlightAll(this.value);" value="" name="ds" id="searchfield" placeholder="Suchen" aria-labelledby="submitSearchButton">
+					<input type="submit" class="searchsubmit" value="Suchen" name="p::submit" id="submitSearchButton">
+				</form>
+			</div>
+		</div>
+
+
+
+		<div id="navigation">
+			<nav id="navMenu" class="menubar" tabindex="-1" aria-label="Menüleiste" data-jumplink="Zum Menü">
+				<ul class="nav-menu js-nav-menu" id="accessible-megamenu-label-1">
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-1" role="button" aria-controls="accessible-megamenu-menu-2" aria-expanded="false" tabindex="0">Organisation</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-2" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-1">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="pa021_r.asp" data-simpletooltip-text="Kreistag" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-2" tabindex="0">Kreistag</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-2" role="tooltip" aria-hidden="true">Kreistag</span></span></li>								<li><span class="simpletooltip_container"><a href="au010_r.asp?T1=Aussch%FCsse&amp;AU=Aussch%FCsse&amp;SORTVON=0&amp;SORTBIS=30" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-3" tabindex="0">Ausschüsse</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-3" role="tooltip" aria-hidden="true"></span></span></li>								<li><span class="simpletooltip_container"><a href="au010_r.asp?T1=sonstige+Gremien&amp;AU=sonstige+Gremien&amp;SORTVON=31&amp;SORTBIS=70" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-4" tabindex="0">sonstige Gremien</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-4" role="tooltip" aria-hidden="true"></span></span></li>								<li><span class="simpletooltip_container"><a href="fr010_r.asp?T1=Fraktionen+%26+Gruppen&amp;FR=Fraktionen+%26+Gruppen&amp;SORTVON=0&amp;SORTBIS=90" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-5" tabindex="0">Fraktionen & Gruppen</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-5" role="tooltip" aria-hidden="true"></span></span></li>							</ul>
+						</div>
+					</li>
+					<li class="nav-item current">
+						<a class="parent" href="#" id="accessible-megamenu-menu-3" role="button" aria-controls="accessible-megamenu-menu-4" aria-expanded="false" tabindex="0">Sitzungen</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-4" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-3">
+							<ul class="sub-nav-group">
+								<li class="current"><span class="simpletooltip_container"><a href="si010_r.asp" data-simpletooltip-text="Sitzungen im Überblick" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-6" tabindex="0">Kalender</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-6" role="tooltip" aria-hidden="true">Sitzungen im Überblick</span></span></li>								<li><span class="simpletooltip_container"><a href="si018_r.asp" data-simpletooltip-text="Sitzungen in der Übersicht" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-7" tabindex="0">Übersicht</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-7" role="tooltip" aria-hidden="true">Sitzungen in der Übersicht</span></span></li>							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-5" role="button" aria-controls="accessible-megamenu-menu-6" aria-expanded="false" tabindex="0">Recherche</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-6" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-5">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="yw040_r.asp" data-simpletooltip-text="Volltextsuche" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-8" tabindex="0">Volltext</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-8" role="tooltip" aria-hidden="true">Volltextsuche</span></span></li>							</ul>
+						</div>
+					</li>
+				</ul>
+			</nav>
+			<nav id="navIcon" class="iconbar" tabindex="-1" aria-label="Symbolleiste" data-jumplink="Zum Symbolmenü">
+				<ul class="nav-menu js-nav-menu" id="accessible-megamenu-menu-7">
+					<li class="nav-item"><a href="si010_r.asp?selfaction=ws&amp;template=rss1&amp;xsl=rss&amp;rss=1&amp;GRA=&amp;sid=3ad9f7038fb1c9bbd9a957b9cbe312ef" target="_blank"><img src="images/responsive/rss.svg" alt="RSS" role="presentation"><span class="iconSubtitle">RSS</span></a></li>
+					<li class="nav-item"><a href="webcal://kis.lkos.de/bi/si010_r.asp?PALFDNR=1&amp;selfaction=ws&amp;template=ical&amp;rss=128&amp;sid=3ad9f7038fb1c9bbd9a957b9cbe312ef"><img src="images/responsive/news.svg" alt="Sitzungstermine als Internetkalender abonnieren" role="presentation"><span class="iconSubtitle">Sitzungstermine als Internetkalender abonnieren</span></a></li>
+					<li class="nav-item"><a href="si010_r.asp?kaldatvonbis=11.08.2026-31.12.2026&amp;selfAction=Inhalte exportieren"><img src="images/responsive/outlook_logo.svg" alt="Sitzungstermine im Outlook-kompatiblen Format exportieren" role="presentation"><span class="iconSubtitle">Sitzungstermine im Outlook-kompatiblen Format exportieren</span></a></li>
+					<li class="nav-item"><a href="si010_r.asp?kaldatvonbis=11.08.2026-31.12.2026&amp;selfAction=Druckansicht für diese Seite" target="_blank"><img src="images/responsive/printerWhite.svg" alt="Drucken" role="presentation"><span class="iconSubtitle">Drucken</span></a></li>
+				</ul>
+			</nav>
+		</div>
+		<div id="subnavi">
+			<nav id="path" tabindex="-1" aria-label="Sie sind hier" data-jumplink="Zur Brotkrumennavigation">
+			<ul>
+				<li>Sie sind hier:<strong><span class="breadCrumbBar"><span>Sitzungen</span><span><span aria-hidden="true"> &gt; </span><a class="disable" aria-current="location">Kalender</a></span></span></strong> </li>
+			</ul>
+			</nav>
+		</div>
+		<main id="pageContent" tabindex="-1" aria-label="Seiteninhalt" data-jumplink="Zum Inhalt">
+			<div id="header">
+				<h1 class="title">Kalender</h1>
+			</div>
+			<div id="head">
+			<form method="post" action="si010_r.asp" aria-label="Suchkriterien" name="allrissuche">
+				<input type="hidden" name="SELRFORM" value="1"/>
+					<div>
+						<div class="compFull roundedBorder">
+							<div class="expcol rs_skip rs_preserve">
+								<a href="javascript:;" data-simpletooltip-text="Suchkriterien ausblenden" class="js-simple-tooltip" tabindex="0" style="display:none;"><img src="./images/responsive/collapse.svg" alt="Reduzieren"></a>
+								<a href="javascript:;" data-simpletooltip-text="Suchkriterien einblenden" class="js-simple-tooltip" tabindex="0"><img src="./images/responsive/expand.svg" alt="Erweitern"></a>
+							</div>
+							<div class="collapsedDiv">
+								<h2>Aktuelle Suchkriterien:</h2>
+								<span id="searchDesc" class="noBold"></span>
+							</div>
+							<div class="search expandedDiv" style="display:none;">
+								<legend class="expandedTitle">Suchkriterien</legend>
+								<div class="row">
+									<div class="colTitle">
+										<label class="label optional-field" for="selgr" aria-label="Gremium:" id="selgr-label">Gremium:</label>
+									</div>
+									<div class="colEntry3">
+										<span class="text4">
+											<select name="GRA" id="selgr" multiple="multiple">
+											</select>
+											<script>
+												$('#selgr').selectize({
+													plugins: ['remove_button','restore_classes','selectize-plugin-a11y','set_all','dropdown_header'],
+													placeholder: "Bitte wählen",
+													openOnFocus: false,
+													options: [
+													{value: 1, name: 'Kreistag des Landkreises Osnabrück', optionclass: ''},
+													{value: 8, name: 'Kreisausschuss', optionclass: ''},
+													{value: 30, name: 'Ausschuss für Finanzen und Wirtschaft', optionclass: ''},
+													{value: 9, name: 'Ausschuss für Personal und Organisation', optionclass: ''},
+													{value: 45, name: 'Ausschuss für Digitalisierung und Transformation', optionclass: ''},
+													{value: 12, name: 'Ausschuss für Soziales, Senioren und Gleichstellung', optionclass: ''},
+													{value: 18, name: 'Ausschuss für Kinder, Jugend und Familie', optionclass: ''},
+													{value: 17, name: 'Ausschuss für Bildung, Kultur und Sport', optionclass: ''},
+													{value: 11, name: 'Ausschuss für Rechnungsprüfung', optionclass: ''},
+													{value: 14, name: 'Ausschuss für Planen und Bauen', optionclass: ''},
+													{value: 15, name: 'Ausschuss für Umwelt und Energie', optionclass: ''},
+													{value: 16, name: 'Ausschuss für Gesundheit', optionclass: ''},
+													{value: 13, name: 'Ausschuss für Feuerschutz, Integration und Ordnung', optionclass: ''},
+													{value: 19, name: 'Betriebsausschuss des Eigenbetriebes Abfallwirtschaft', optionclass: ''},
+													{value: 31, name: 'AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 37, name: 'AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 32, name: 'BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück - Aufsichtsrat', optionclass: ''},
+													{value: 38, name: 'BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück - Gesellschafterversammlung', optionclass: ''},
+													{value: 102, name: 'BEVOS - Deka Fonds - Anlageausschuss', optionclass: ''},
+													{value: 33, name: 'ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 39, name: 'ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 36, name: 'Verwaltungsrat MaßArbeit kAöR', optionclass: ''},
+													{value: 34, name: 'Volkshochschule Osnabrücker Land gGmbH - Aufsichtsrat', optionclass: ''},
+													{value: 40, name: 'Volkshochschule Osnabrücker Land gGmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 35, name: 'WIGOS Wirtschaftsförderungsgesellschaft Osnabrücker Land mbH - Aufsichtsrat', optionclass: ''},
+													{value: 41, name: 'WIGOS Wirtschaftsförderungsgesellschaft Osnabrücker Land mbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 61, name: 'GewiNet Kompetenzzentrum Gesundheitswirtschaft e.V. - Vorstand', optionclass: ''},
+													{value: 67, name: 'ITEBO GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 66, name: 'ITEBO GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 46, name: 'Agrotech Valley Forum e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 47, name: 'Alfsee GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 48, name: 'Alfsee GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 50, name: 'Augustaschacht e.V. - Beirat', optionclass: ''},
+													{value: 49, name: 'Augustaschacht e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 51, name: 'Baugenossenschaft Landkreis Osnabrück eG - Mitgliederversammlung', optionclass: ''},
+													{value: 52, name: 'Berufsakademie Holztechnik e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 55, name: 'BIQ Business- und Innovationspark Quakenbrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 54, name: 'BIQ Business- und Innovationspark Quakenbrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 110, name: 'Bündnis gegen Depressionen in Stadt und Landkreis Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 112, name: 'Bündnis Hamelner Erklärung e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 56, name: 'DEULA Freren GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 118, name: 'DIL Deutsches Institut für Lebensmitteltechnik e.V. - Aufsichtsrat', optionclass: ''},
+													{value: 57, name: 'DIL Deutsches Institut für Lebensmitteltechnik e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 59, name: 'Euregio Zweckverband - Rat', optionclass: ''},
+													{value: 58, name: 'Euregio Zweckverband - Verbandsversammlung', optionclass: ''},
+													{value: 114, name: 'FMO Flughafen Münster/Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 113, name: 'FMO Flughafen Münster/Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 60, name: 'Gesunde Stunde e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 119, name: 'GewiNet Kompetenzzentrum Gesundheitswirtschaft e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 62, name: 'Hafen Wittlager Land GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 63, name: 'Hunte-Wasserverband Diepholz - Verbandsausschuss', optionclass: ''},
+													{value: 64, name: 'ICO InnovationsCentrum Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 65, name: 'ICO InnovationsCentrum Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 68, name: 'Kommunale Gemeinschaftsstelle für Verwaltungsmanagement (KGSt) - Mitgliederversammlung', optionclass: ''},
+													{value: 93, name: 'Kreismusikschule Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 69, name: 'Kreismusikschule Osnabrück e.V. - Vorstand', optionclass: ''},
+													{value: 103, name: 'Kreissparkasse Bersenbrück - Verwaltungsrat', optionclass: ''},
+													{value: 104, name: 'Kreissparkasse Melle - Verwaltungsrat', optionclass: ''},
+													{value: 70, name: 'Kulturschatz Bauernhof - Stiftung - Kuratorium', optionclass: ''},
+													{value: 71, name: 'Landschaftsverband Osnabrücker Land e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 73, name: 'LAUTER - Stiftung für Kinder, Jugendliche und Familien im Landkreis Osnabrück - Kuratorium', optionclass: ''},
+													{value: 74, name: 'Metropolregion Bremen-Oldenburg im Nordwesten e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 94, name: 'Naturpark Nördlicher Teutoburger Wald, Wiehengebirge, Osnabrücker Land e.V. - TERRA.vita - Mitgliederversammlung', optionclass: ''},
+													{value: 76, name: 'Naturschutzstiftung des Landkreises Osnabrück - Kuratorium', optionclass: ''},
+													{value: 95, name: 'Niedersächsische Landgesellschaft mbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 120, name: 'NLT Niedersächsischer Landkreistag - Ausschuss für kommunale Angelegenheiten, KEZ', optionclass: ''},
+													{value: 96, name: 'NLT Niedersächsischer Landkreistag - Landkreisversammlung', optionclass: ''},
+													{value: 78, name: 'oleg Osnabrücker Land-Entwicklungsgesellschaft mbH - Aufsichtsrat', optionclass: ''},
+													{value: 77, name: 'oleg Osnabrücker Land-Entwicklungsgesellschaft mbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 115, name: 'PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 79, name: 'PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 116, name: 'PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH - Kommunaler Beirat', optionclass: ''},
+													{value: 82, name: 'Regionalleitstelle Osnabrück kAöR - Beirat', optionclass: ''},
+													{value: 81, name: 'Regionalleitstelle Osnabrück kAöR - Verwaltungsrat', optionclass: ''},
+													{value: 97, name: 'Schul-IT Region Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 109, name: 'Silent Rider e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 106, name: 'Sparkasse Osnabrück - Verwaltungsrat', optionclass: ''},
+													{value: 105, name: 'Sparkassenzweckverband Osnabrück - Verbandsversammlung', optionclass: ''},
+													{value: 117, name: 'Steuerungsgruppe &quot;Medizinische Hochschule Osnabrück (HMO)&quot;', optionclass: ''},
+													{value: 84, name: 'Strukturkonferenz Osnabrück - OBE-Konferenz', optionclass: ''},
+													{value: 85, name: 'Tourismusgesellschaft Osnabrücker Land mbH - Aufsichtsrat', optionclass: ''},
+													{value: 98, name: 'Tourismusgesellschaft Osnabrücker Land mbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 99, name: 'Trägerverein Transferagentur Kommunales Bildungsmanagement Niedersachsen e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 100, name: 'Universitätsgesellschaft Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 88, name: 'Varusschlacht im Osnabrücker Land gGmbH  Museum und Park Kalkriese - Arbeitskreis Kalkriese', optionclass: ''},
+													{value: 87, name: 'Varusschlacht im Osnabrücker Land gGmbH  Museum und Park Kalkriese - Aufsichtsrat', optionclass: ''},
+													{value: 101, name: 'Verkehrsverein Stadt und Landkreis Osnabrück e.V. - Mitgliederversammlung', optionclass: ''},
+													{value: 91, name: 'VLO Verkehrsgesellschaft Landkreis Osnabrück GmbH - Aufsichtsrat', optionclass: ''},
+													{value: 92, name: 'VLO Verkehrsgesellschaft Landkreis Osnabrück GmbH - Gesellschafterversammlung', optionclass: ''},
+													{value: 90, name: 'Volksbund Deutsche Kriegsgräberfürsorge e.V. - Kreisvorsitz', optionclass: ''},
+													{value: 107, name: 'Wachstumsregion Hansalinie e.V. - Mitgliederversammlung', optionclass: ''}],
+													labelField: 'name',
+													searchField: 'name',
+													optionClass: 'optionclass'});
+											</script>
+										</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="colEntry4">
+								<div class="buttonRow">
+									<button type="submit" name="searchButton" id="searchButton">Anzeigen</button>
+									<button type="submit" name="cleanButton" id="cleanButton">Rücksetzen</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="clear"></div>
+			<div id="mainContent">
+				<div class="calendar">
+<div>
+	<nav id="navmonth" role="navigation" aria-label="Kalendernavigation">
+		<ul class="nav-menu js-nav-menu" id="accessible-megamenu-1642762337522-1">
+			<li class="nav-item"><span class="simpletooltip_container"><a href="/bi/si010_r.asp?MM=8&amp;YY=2025" class="button largeStepBack js-simple-tooltip" data-simpletooltip-text="Ein Jahr zurück" aria-describedby="label_simpletooltip_e6b1dq8pll" tabindex="0"> </a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_e6b1dq8pll" role="tooltip" aria-hidden="true">Ein Jahr zurück</span></span></li>
+			<li class="nav-item"><span class="simpletooltip_container"><a href="/bi/si010_r.asp?MM=7&amp;YY=2026" class="button smallStepBack js-simple-tooltip" data-simpletooltip-text="Einen Monat zurück" aria-describedby="label_simpletooltip_jus35j0o29" tabindex="0"> </a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_jus35j0o29" role="tooltip" aria-hidden="true">Einen Monat zurück</span></span></li>
+			<li class="nav-item buttonNavMonth"><a class="parent button" href="#" id="accessible-megamenu-1642762337526-2" role="button" aria-controls="accessible-megamenu-1642762337526-3" aria-expanded="false" tabindex="0"><span class="">August</span></a>
+				<div class="sub-nav" id="accessible-megamenu-1642762337526-3" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-1642762337526-2">
+					<ul class="month sub-nav-group">
+						<li class="dropdownitem"><a href="/bi/si010_r.asp?MM=1&amp;YY=2026"><span>Januar</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=2&amp;YY=2026"><span>Februar</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=3&amp;YY=2026"><span>März</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=4&amp;YY=2026"><span>April</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=5&amp;YY=2026"><span>Mai</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=6&amp;YY=2026"><span>Juni</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=7&amp;YY=2026"><span>Juli</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2026" class="current"><span>August</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=9&amp;YY=2026"><span>September</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=10&amp;YY=2026"><span>Oktober</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=11&amp;YY=2026"><span>November</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=12&amp;YY=2026"><span>Dezember</span></a></li>
+					</ul>
+				</div>
+			</li>
+			<li class="nav-item buttonNavMonth"><a class="parent button" href="#" id="accessible-megamenu-1642762337527-4" role="button" aria-controls="accessible-megamenu-1642762337527-5" aria-expanded="false" tabindex="0"><span>2026</span></a>
+				<div class="sub-nav" id="accessible-megamenu-1642762337527-5" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-1642762337527-4">
+					<ul class="year sub-nav-group">
+						<li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2022"><span>2022</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2023"><span>2023</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2024"><span>2024</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2025"><span>2025</span></a></li><li class="dropdownitem" class="current"><a href="/bi/si010_r.asp?MM=8&amp;YY=2026"><span>2026</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2027"><span>2027</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2028"><span>2028</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2029"><span>2029</span></a></li><li class="dropdownitem"><a href="/bi/si010_r.asp?MM=8&amp;YY=2030"><span>2030</span></a></li>					</ul>
+				</div>
+			</li>
+			<li class="nav-item"><span class="simpletooltip_container"><a href="/bi/si010_r.asp?MM=9&amp;YY=2026" class="button smallStepFwd js-simple-tooltip" data-simpletooltip-text="Einen Monat vor" aria-describedby="label_simpletooltip_62sovf9fn5" tabindex="0"> </a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_62sovf9fn5" role="tooltip" aria-hidden="true">Einen Monat vor</span></span></li>
+			<li class="nav-item"><span class="simpletooltip_container"><a href="/bi/si010_r.asp?MM=8&amp;YY=2027" class="button largeStepFwd js-simple-tooltip" data-simpletooltip-text="Ein Jahr vor" aria-describedby="label_simpletooltip_am5j3t8lmo" tabindex="0"> </a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_am5j3t8lmo" role="tooltip" aria-hidden="true">Ein Jahr vor</span></span></li>
+		</ul>
+	</nav>
+</div>
+<table class="calenderView hoverRow stickyHeader">
+	<caption>Kalender</caption>
+	<thead>
+		<tr class="headers">
+			<th class="dateCol" scope="col"><span>Datum</span></th>
+			<th class="time" scope="col"><span>Uhrzeit</span></th>
+			<th class="textCol" scope="col"><span>Sitzung</span></th>
+			<th class="raum" scope="col"><span>Raum</span></th>
+		</tr>
+	</thead>
+	<tbody>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">11</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even emptyRow"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">12</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">13</span></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Kuratoriums der Naturschutzstiftung des Landkreises Osnabrück</td><td class="raum"><div></div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">14</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">15</span></td><td class="textCol" colspan="3">Maria Himmelfahrt</td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">16</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">17</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">18</span></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück</td><td class="raum"><div>1048 - Besprechungsraum</div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">19</span></td><td class="time"><div>17:00</div></td><td class="textCol">Sitzung der Verbandsversammlung des Sparkassenzweckverbandes Osnabrück</td><td class="raum"><div></div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">20</span></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Kuratoriums der LAUTER - Stiftung für Kinder, Jugendliche und Familien im Landkreis Osnabrück</td><td class="raum"><div></div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">21</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">22</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">23</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">24</span></td><td class="time"><div>14:30</div></td><td class="textCol">Sitzung des Verwaltungsrates der Kreissparkasse Melle</td><td class="raum"><div></div></td></tr>
+	<tr class="sameday mon even"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Verwaltungsrates der MaßArbeit kAöR</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="sameday mon even"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:30</div></td><td class="textCol">Sitzung des Kreisausschusses</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">25</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even emptyRow"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">26</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">27</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Bildung, Kultur und Sport</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">28</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">29</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">30</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">31</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">1</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Personal und Organisation</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">2</span></td><td class="time"><div>9:00</div></td><td class="textCol">Sitzung des Verwaltungsrates der Kreissparkasse Bersenbrück</td><td class="raum"><div></div></td></tr>
+	<tr class="sameday wed even"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Soziales, Senioren und Gleichstellung</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="sameday wed even"><td class="nowrapContent emptyCol"></td><td class="time"><div>18:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der Hafen Wittlager Land GmbH</td><td class="raum"><div>Mehrzweckhalle Stirpe-Oelingen</div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">3</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Planen und Bauen</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="fri even"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">4</span></td><td class="time"><div>14:00</div></td><td class="textCol">Sitzung des Verwaltungsrates der Sparkasse Osnabrück</td><td class="raum"><div></div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">5</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">6</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">7</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Umwelt und Energie</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">8</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Kinder, Jugend und Familie</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">9</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Digitalisierung und Transformation</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">10</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Feuerschutz, Integration und Ordnung</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">11</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">12</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">13</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">14</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">15</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Finanzen und Wirtschaft</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">16</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Gesundheit</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="thu odd emptyRow"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">17</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">18</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">19</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">20</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">21</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Kreisausschusses</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">22</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even emptyRow"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">23</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="thu odd emptyRow"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">24</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="fri even"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">25</span></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung der Mitgliederversammlung des Landschaftsverbandes Osnabrücker Land e.V.</td><td class="raum"><div></div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">26</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">27</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">28</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Kreistages des Landkreises Osnabrück</td><td class="raum"><div>Freizeitland Hasbergen</div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">29</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even emptyRow"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">30</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="thu odd emptyRow"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">1</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">2</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">3</span></td><td class="textCol" colspan="3">Tag der Deutschen Einheit</td></tr>
+	<tr class="sameday sat odd"><td class="nowrapContent emptyCol"></td><td class="time"><div>11:00</div></td><td class="textCol">Veranstaltung: Tag der Deutschen Einheit/Festvortrag Friedensgespräche</td><td class="raum"><div>noch offen</div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">4</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">5</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">6</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">7</span></td><td class="time"><div>17:30</div></td><td class="textCol">Sitzung des Aufsichtsrates der PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH</td><td class="raum"><div>noch offen</div></td></tr>
+	<tr class="thu odd emptyRow"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">8</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">9</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">10</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">11</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">12</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">13</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even emptyRow"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">14</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="thu odd emptyRow"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">15</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">16</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">17</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">18</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">19</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">20</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even emptyRow"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">21</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="thu odd emptyRow"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">22</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">23</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">24</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">25</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">26</span></td><td class="time"><div>16:30</div></td><td class="textCol">Sitzung des Kuratoriums der Naturschutzstiftung des Landkreises Osnabrück</td><td class="raum"><div></div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">27</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">28</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Rechnungsprüfung</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">29</span></td><td class="time"><div>17:30</div></td><td class="textCol">Sitzung des Aufsichtsrates der ICO InnovationsCentrum Osnabrück GmbH</td><td class="raum"><div></div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">30</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">31</span></td><td class="textCol" colspan="3">Reformationstag</td></tr>
+	<tr class="sun odd"><td class="nowrapContent"><span class="dow">So</span><span class="dom">1</span></td><td class="textCol" colspan="3">Allerheiligen</td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">2</span></td><td class="time"><div>13:00</div></td><td class="textCol">Sitzung des Kreisausschusses</td><td class="raum"><div>Forum Melle</div></td></tr>
+	<tr class="sameday mon even"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Kreistages des Landkreises Osnabrück</td><td class="raum"><div>Forum Melle</div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">3</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">4</span></td><td class="time"><div>17:00</div></td><td class="textCol">Sitzung des Aufsichtrates der Tourismusgesellschaft Osnabrücker Land mbH</td><td class="raum"><div></div></td></tr>
+	<tr class="thu odd emptyRow"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">5</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">6</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">7</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">8</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">9</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">10</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Betriebsausschusses des Eigenbetriebes Abfallwirtschaft</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">11</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Verwaltungsrates der Sparkasse Osnabrück</td><td class="raum"><div></div></td></tr>
+	<tr class="thu odd emptyRow"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">12</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">13</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">14</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd"><td class="nowrapContent"><span class="dow">So</span><span class="dom">15</span></td><td class="textCol" colspan="3">Volkstrauertag</td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">16</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">17</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Planen und Bauen</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">18</span></td><td class="textCol" colspan="3">Buß und Bettag</td></tr>
+	<tr class="sameday wed even"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Feuerschutz, Integration und Ordnung</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">19</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Digitalisierung und Transformation</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="fri even"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">20</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Kinder, Jugend und Familie</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">21</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd"><td class="nowrapContent"><span class="dow">So</span><span class="dom">22</span></td><td class="textCol" colspan="3">Totensonntag</td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">23</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Soziales, Senioren und Gleichstellung</td><td class="raum"><div>noch offen</div></td></tr>
+	<tr class="sameday mon even"><td class="nowrapContent emptyCol"></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH</td><td class="raum"><div></div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">24</span></td><td class="time"><div>17:00</div></td><td class="textCol">Sitzung des Kuratoriums der LAUTER - Stiftung für Kinder, Jugendliche und Familien im Landkreis Osnabrück</td><td class="raum"><div></div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">25</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Personal und Organisation</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">26</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Umwelt und Energie</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="fri even"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">27</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Rechnungsprüfung</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">28</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd"><td class="nowrapContent"><span class="dow">So</span><span class="dom">29</span></td><td class="textCol" colspan="3">1. Advent</td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">30</span></td><td class="time"><div>14:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der oleg Osnabrücker Land-Entwicklungsgesellschaft mbH</td><td class="raum"><div></div></td></tr>
+	<tr class="sameday mon even"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:30</div></td><td class="textCol">Sitzung der Gesellschafterversammlung der oleg Osnabrücker Land-Entwicklungsgesellschaft mbH</td><td class="raum"><div></div></td></tr>
+	<tr class="sameday mon even"><td class="nowrapContent emptyCol"></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der Volkshochschule Osnabrücker Land gGmbH</td><td class="raum"><div></div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">1</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Gesundheit</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">2</span></td><td class="time"><div>9:00</div></td><td class="textCol">Sitzung des Verwaltungsrates der Kreissparkasse Bersenbrück</td><td class="raum"><div></div></td></tr>
+	<tr class="sameday wed even"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Bildung, Kultur und Sport</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="sameday wed even"><td class="nowrapContent emptyCol"></td><td class="time"><div>18:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der Hafen Wittlager Land GmbH</td><td class="raum"><div>1046 - Konferenzraum groß</div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">3</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Ausschusses für Finanzen und Wirtschaft</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="sameday thu odd"><td class="nowrapContent emptyCol"></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Vorstandes des Kreismusikschule Osnabrück e.V.</td><td class="raum"><div></div></td></tr>
+	<tr class="sameday thu odd"><td class="nowrapContent emptyCol"></td><td class="time"><div>17:00</div></td><td class="textCol">Sitzung der Mitgliederversammlung des Kreismusikschule Osnabrück e.V.</td><td class="raum"><div></div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">4</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">5</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd"><td class="nowrapContent"><span class="dow">So</span><span class="dom">6</span></td><td class="textCol" colspan="3">2. Advent</td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">7</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Kreisausschusses</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="sameday mon even"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Verwaltungsrates der MaßArbeit kAöR</td><td class="raum"><div>Haus der Seminare</div></td></tr>
+	<tr class="tue odd"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">8</span></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der VLO Verkehrsgesellschaft Landkreis Osnabrück GmbH</td><td class="raum"><div>VLO</div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">9</span></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der BEVOS Beteiligungs- und Vermögensverwaltungsgesellschaft mbH Landkreis Osnabrück</td><td class="raum"><div>noch offen</div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">10</span></td><td class="time"><div>14:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der WIGOS Wirtschaftsförderungsgesellschaft Osnabrücker Land mbH</td><td class="raum"><div>Haus der Innungen</div></td></tr>
+	<tr class="sameday thu odd"><td class="nowrapContent emptyCol"></td><td class="time"><div>16:00</div></td><td class="textCol">Sitzung des Aufsichtsrates der AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH</td><td class="raum"><div>Raum Ankum</div></td></tr>
+	<tr class="fri even"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">11</span></td><td class="time"><div>14:00</div></td><td class="textCol">Sitzung des Verwaltungsrates der Sparkasse Osnabrück</td><td class="raum"><div></div></td></tr>
+	<tr class="sameday fri even"><td class="nowrapContent emptyCol"></td><td class="time"><div>14:30</div></td><td class="textCol">Sitzung des Verwaltungsrates der Kreissparkasse Melle</td><td class="raum"><div></div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">12</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd"><td class="nowrapContent"><span class="dow">So</span><span class="dom">13</span></td><td class="textCol" colspan="3">3. Advent</td></tr>
+	<tr class="mon even"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">14</span></td><td class="time"><div>15:00</div></td><td class="textCol">Sitzung des Kreistages des Landkreises Osnabrück</td><td class="raum"><div>Freizeitland Hasbergen</div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">15</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">16</span></td><td class="time"><div>17:30</div></td><td class="textCol">Sitzung des Aufsichtsrates der PlaNOS Planungsgesellschaft Nahverkehr Osnabrück GmbH</td><td class="raum"><div>noch offen</div></td></tr>
+	<tr class="thu odd"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">17</span></td><td class="time"><div>14:30</div></td><td class="textCol">Sitzung der Gesellschafterversammlung der AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH</td><td class="raum"><div></div></td></tr>
+	<tr class="sameday thu odd"><td class="nowrapContent emptyCol"></td><td class="time"><div>15:30</div></td><td class="textCol">Sitzung der Gesellschafterversammlung der ENERGOS Energiewirtschaft Landkreis Osnabrück GmbH</td><td class="raum"><div></div></td></tr>
+	<tr class="fri even emptyRow"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">18</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sat odd emptyRow"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">19</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="sun odd"><td class="nowrapContent"><span class="dow">So</span><span class="dom">20</span></td><td class="textCol" colspan="3">4. Advent</td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">21</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">22</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even emptyRow"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">23</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="thu odd freeholiday"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">24</span></td><td class="textCol" colspan="3">Heilig Abend</td></tr>
+	<tr class="fri even freeholiday"><td class="nowrapContent"><span class="dow">Fr</span><span class="dom">25</span></td><td class="textCol" colspan="3">1. Weihnachtsfeiertag</td></tr>
+	<tr class="sat odd"><td class="nowrapContent"><span class="dow">Sa</span><span class="dom">26</span></td><td class="textCol" colspan="3">2. Weihnachtsfeiertag</td></tr>
+	<tr class="sun odd emptyRow"><td class="nowrapContent"><span class="dow">So</span><span class="dom">27</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="mon even emptyRow"><td class="nowrapContent"><span class="dow">Mo</span><span class="dom">28</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="tue odd emptyRow"><td class="nowrapContent"><span class="dow">Di</span><span class="dom">29</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="wed even emptyRow"><td class="nowrapContent"><span class="dow">Mi</span><span class="dom">30</span></td><td colspan="3" class="emptyCol"><div> </div></td></tr>
+	<tr class="thu odd freeholiday"><td class="nowrapContent"><span class="dow">Do</span><span class="dom">31</span></td><td class="textCol" colspan="3">Silvester</td></tr>
+	</tbody>
+</table>
+				</div>
+			</div>
+
+		</main>
+		<div id="footer">
+			<span><a target="_blank" title="zur Datenschutzerklärung" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/datenschutz">Datenschutz</a></span>
+
+			<span class="paging_separator">|</span>
+
+			<span><a target="_blank" title="zum Impressum" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/impressum-und-oeffnungszeiten">Impressum</a></span>
+
+			<span class="paging_separator">|</span>
+
+			<span><a target="_blank" title="zum Kontaktformular" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/kontakt">Kontakt</a></span>
+
+
+			<span class="simpletooltip_container nachoben">
+				<button id="backToTop" class="js-simple-tooltip" title="nach oben"></button>
+			</span>
+		</div>
+
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,622 @@
+{
+  "_hinweis": "Golden-Fixture für den Python-Port gremien_namen.py. Erzeugt aus frontend/lib/gremien.ts (normalizeGremiumName, gremiumKandidaten, matchGremium); pytest und vitest lesen dieselbe Datei. Bei einer Regeländerung in gremien.ts neu erzeugen und beide Seiten grün halten.",
+  "normalize": [
+    {
+      "ein": "  Rat   der  Stadt  Melle ",
+      "aus": "rat der stadt melle"
+    },
+    {
+      "ein": "Kultur-, Sport- & Sozialausschuss",
+      "aus": "kultur-, sport- sozialausschuss"
+    },
+    {
+      "ein": "Kultur-, Sport-  Sozialausschuss",
+      "aus": "kultur-, sport- sozialausschuss"
+    },
+    {
+      "ein": "Gesellschafterversammlung  Wilhelmshaven Touristik & Freizeit GmbH",
+      "aus": "gesellschafterversammlung wilhelmshaven touristik freizeit gmbh"
+    },
+    {
+      "ein": "Ausschuss für Stadtentwicklung und Umwelt",
+      "aus": "ausschuss für stadtentwicklung und umwelt"
+    },
+    {
+      "ein": "BAU- UND UMWELTAUSSCHUSS",
+      "aus": "bau- und umweltausschuss"
+    },
+    {
+      "ein": "Rat\tder Stadt Musterstadt",
+      "aus": "rat der stadt musterstadt"
+    },
+    {
+      "ein": "",
+      "aus": ""
+    }
+  ],
+  "kandidaten": [
+    {
+      "ein": "Rat der Stadt Melle",
+      "aus": [
+        "rat der stadt melle"
+      ]
+    },
+    {
+      "ein": "Schul- und Kulturausschuss, 4/2026",
+      "aus": [
+        "schul- und kulturausschuss, 4/2026",
+        "schul- und kulturausschuss"
+      ]
+    },
+    {
+      "ein": "Rat der Stadt Probetal, 3/2026",
+      "aus": [
+        "rat der stadt probetal, 3/2026",
+        "rat der stadt probetal"
+      ]
+    },
+    {
+      "ein": "Sitzung des Rates der Stadt Musterstadt",
+      "aus": [
+        "sitzung des rates der stadt musterstadt",
+        "rates der stadt musterstadt",
+        "rat der stadt musterstadt",
+        "rate der stadt musterstadt",
+        "stadt musterstadt - rates",
+        "rates stadt musterstadt",
+        "stadt musterstadt - rat",
+        "rat stadt musterstadt",
+        "stadt musterstadt - rate",
+        "rate stadt musterstadt"
+      ]
+    },
+    {
+      "ein": "Sitzung des Kreisausschusses",
+      "aus": [
+        "sitzung des kreisausschusses",
+        "kreisausschusses",
+        "kreisausschuss",
+        "kreisausschusse"
+      ]
+    },
+    {
+      "ein": "Sitzung des Schul-, Jugend- und Sozialausschusses",
+      "aus": [
+        "sitzung des schul-, jugend- und sozialausschusses",
+        "schul-, jugend- und sozialausschusses",
+        "schul-, jugend- und sozialausschuss",
+        "schul-, jugend- und sozialausschusse"
+      ]
+    },
+    {
+      "ein": "Sitzung des Ausschusses für Soziales, Jugend und Sport",
+      "aus": [
+        "sitzung des ausschusses für soziales, jugend und sport",
+        "ausschusses für soziales, jugend und sport",
+        "ausschuss für soziales, jugend und sport",
+        "ausschusse für soziales, jugend und sport"
+      ]
+    },
+    {
+      "ein": "Sitzung Jugendhilfeausschuss",
+      "aus": [
+        "sitzung jugendhilfeausschuss",
+        "jugendhilfeausschuss",
+        "jugendhilfeausschus"
+      ]
+    },
+    {
+      "ein": "Sitzung des Kreistages des Landkreises Osnabrück",
+      "aus": [
+        "sitzung des kreistages des landkreises osnabrück",
+        "kreistages des landkreises osnabrück",
+        "kreistag des landkreises osnabrück",
+        "kreistage des landkreises osnabrück",
+        "kreistages des landkreis osnabrück",
+        "kreistages des landkreise osnabrück",
+        "landkreises osnabrück - kreistages",
+        "kreistages landkreises osnabrück",
+        "landkreis osnabrück - kreistages",
+        "kreistages landkreis osnabrück",
+        "landkreise osnabrück - kreistages",
+        "kreistages landkreise osnabrück",
+        "landkreises osnabrück - kreistag",
+        "kreistag landkreises osnabrück",
+        "landkreis osnabrück - kreistag",
+        "kreistag landkreis osnabrück",
+        "landkreise osnabrück - kreistag",
+        "kreistag landkreise osnabrück",
+        "landkreises osnabrück - kreistage",
+        "kreistage landkreises osnabrück",
+        "landkreis osnabrück - kreistage",
+        "kreistage landkreis osnabrück",
+        "landkreise osnabrück - kreistage",
+        "kreistage landkreise osnabrück",
+        "landkrei osnabrück - kreistages",
+        "kreistages landkrei osnabrück"
+      ]
+    },
+    {
+      "ein": "Sitzung des Ausschusses für Finanzen und Beteiligungen (12)",
+      "aus": [
+        "sitzung des ausschusses für finanzen und beteiligungen (12)",
+        "sitzung des ausschusses für finanzen und beteiligungen",
+        "ausschusses für finanzen und beteiligungen",
+        "ausschuss für finanzen und beteiligungen",
+        "ausschusse für finanzen und beteiligungen"
+      ]
+    },
+    {
+      "ein": "Sitzung des Rates der Stadt Musterstadt (Konstit. Sitzung)",
+      "aus": [
+        "sitzung des rates der stadt musterstadt (konstit. sitzung)",
+        "sitzung des rates der stadt musterstadt",
+        "rates der stadt musterstadt",
+        "rat der stadt musterstadt",
+        "rate der stadt musterstadt",
+        "stadt musterstadt - rates",
+        "rates stadt musterstadt",
+        "stadt musterstadt - rat",
+        "rat stadt musterstadt",
+        "stadt musterstadt - rate",
+        "rate stadt musterstadt"
+      ]
+    },
+    {
+      "ein": "Fachbereich Finanzen (alt)",
+      "aus": [
+        "fachbereich finanzen (alt)",
+        "fachbereich finanzen"
+      ]
+    },
+    {
+      "ein": "Sitzung des Verwaltungsrates der Sparkasse Musterstadt",
+      "aus": [
+        "sitzung des verwaltungsrates der sparkasse musterstadt",
+        "verwaltungsrates der sparkasse musterstadt",
+        "verwaltungsrat der sparkasse musterstadt",
+        "verwaltungsrate der sparkasse musterstadt",
+        "sparkasse musterstadt - verwaltungsrates",
+        "verwaltungsrates sparkasse musterstadt",
+        "sparkasse musterstadt - verwaltungsrat",
+        "verwaltungsrat sparkasse musterstadt",
+        "sparkasse musterstadt - verwaltungsrate",
+        "verwaltungsrate sparkasse musterstadt"
+      ]
+    },
+    {
+      "ein": "Sitzung der Mitgliederversammlung des Landschaftsverbandes Osnabrücker Land e.V.",
+      "aus": [
+        "sitzung der mitgliederversammlung des landschaftsverbandes osnabrücker land e.v.",
+        "mitgliederversammlung des landschaftsverbandes osnabrücker land e.v.",
+        "mitgliederversammlung des landschaftsverband osnabrücker land e.v.",
+        "mitgliederversammlung des landschaftsverbande osnabrücker land e.v.",
+        "landschaftsverbandes osnabrücker land e.v. - mitgliederversammlung",
+        "mitgliederversammlung landschaftsverbandes osnabrücker land e.v.",
+        "landschaftsverband osnabrücker land e.v. - mitgliederversammlung",
+        "mitgliederversammlung landschaftsverband osnabrücker land e.v.",
+        "landschaftsverbande osnabrücker land e.v. - mitgliederversammlung",
+        "mitgliederversammlung landschaftsverbande osnabrücker land e.v."
+      ]
+    },
+    {
+      "ein": "Sitzung des Verwaltungsrates der MaßArbeit kAöR",
+      "aus": [
+        "sitzung des verwaltungsrates der maßarbeit kaör",
+        "verwaltungsrates der maßarbeit kaör",
+        "verwaltungsrat der maßarbeit kaör",
+        "verwaltungsrate der maßarbeit kaör",
+        "maßarbeit kaör - verwaltungsrates",
+        "verwaltungsrates maßarbeit kaör",
+        "maßarbeit kaör - verwaltungsrat",
+        "verwaltungsrat maßarbeit kaör",
+        "maßarbeit kaör - verwaltungsrate",
+        "verwaltungsrate maßarbeit kaör"
+      ]
+    },
+    {
+      "ein": "Sitzung des Aufsichtrates der Tourismusgesellschaft Osnabrücker Land mbH",
+      "aus": [
+        "sitzung des aufsichtrates der tourismusgesellschaft osnabrücker land mbh",
+        "aufsichtrates der tourismusgesellschaft osnabrücker land mbh",
+        "aufsichtrat der tourismusgesellschaft osnabrücker land mbh",
+        "aufsichtrate der tourismusgesellschaft osnabrücker land mbh",
+        "tourismusgesellschaft osnabrücker land mbh - aufsichtrates",
+        "aufsichtrates tourismusgesellschaft osnabrücker land mbh",
+        "tourismusgesellschaft osnabrücker land mbh - aufsichtrat",
+        "aufsichtrat tourismusgesellschaft osnabrücker land mbh",
+        "tourismusgesellschaft osnabrücker land mbh - aufsichtrate",
+        "aufsichtrate tourismusgesellschaft osnabrücker land mbh"
+      ]
+    },
+    {
+      "ein": "Kultur-, Sport-  Sozialausschuss",
+      "aus": [
+        "kultur-, sport- sozialausschuss"
+      ]
+    },
+    {
+      "ein": "Bauausschuss, Umweltausschuss",
+      "aus": [
+        "bauausschuss, umweltausschuss"
+      ]
+    },
+    {
+      "ein": "Gemeinderat, konstituierende Sitzung",
+      "aus": [
+        "gemeinderat, konstituierende sitzung"
+      ]
+    }
+  ],
+  "match": [
+    {
+      "titel": "melle",
+      "gremien": [
+        {
+          "id": "melle:1",
+          "name": "Rat der Stadt Melle",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "melle:2",
+          "name": "Verwaltungsausschuss",
+          "kommune": null,
+          "mitglieder": 0
+        }
+      ],
+      "faelle": [
+        {
+          "name": "Rat der Stadt Melle",
+          "kommune": null,
+          "erwartet": "melle:1"
+        },
+        {
+          "name": "  rat der stadt  MELLE ",
+          "kommune": null,
+          "erwartet": "melle:1"
+        },
+        {
+          "name": "Gemeinsame Sitzung des Rats und des Verwaltungsausschusses",
+          "kommune": null,
+          "erwartet": null
+        },
+        {
+          "name": "",
+          "kommune": null,
+          "erwartet": null
+        }
+      ]
+    },
+    {
+      "titel": "stadtrat",
+      "gremien": [
+        {
+          "id": "probetal:0",
+          "name": "Schul- und Kulturausschuss",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "probetal:1",
+          "name": "Rat der Stadt Probetal",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "probetal:2",
+          "name": "Bauausschuss",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "probetal:3",
+          "name": "Umweltausschuss",
+          "kommune": null,
+          "mitglieder": 0
+        }
+      ],
+      "faelle": [
+        {
+          "name": "Schul- und Kulturausschuss, 4/2026",
+          "kommune": null,
+          "erwartet": "probetal:0"
+        },
+        {
+          "name": "Rat der Stadt Probetal, 3/2026",
+          "kommune": null,
+          "erwartet": "probetal:1"
+        },
+        {
+          "name": "Bauausschuss, Umweltausschuss",
+          "kommune": null,
+          "erwartet": null
+        }
+      ]
+    },
+    {
+      "titel": "landkreis",
+      "gremien": [
+        {
+          "id": "lk:0",
+          "name": "Rat der Stadt Musterstadt",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:1",
+          "name": "Kreisausschuss",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:2",
+          "name": "Schul-, Jugend- und Sozialausschuss",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:3",
+          "name": "Ausschuss für Soziales, Jugend und Sport",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:4",
+          "name": "Jugendhilfeausschuss",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:5",
+          "name": "Kreistag des Landkreises Osnabrück",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:6",
+          "name": "Ausschuss für Finanzen und Beteiligungen",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:7",
+          "name": "Fachbereich Finanzen (alt)",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:8",
+          "name": "Sparkasse Musterstadt - Verwaltungsrat",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:9",
+          "name": "Landschaftsverband Osnabrücker Land e.V. - Mitgliederversammlung",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:10",
+          "name": "Verwaltungsrat MaßArbeit kAöR",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:11",
+          "name": "Tourismusgesellschaft Osnabrücker Land mbH - Aufsichtsrat",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "lk:12",
+          "name": "Kultur-, Sport- & Sozialausschuss",
+          "kommune": null,
+          "mitglieder": 0
+        }
+      ],
+      "faelle": [
+        {
+          "name": "Sitzung des Rates der Stadt Musterstadt",
+          "kommune": null,
+          "erwartet": "lk:0"
+        },
+        {
+          "name": "Sitzung des Kreisausschusses",
+          "kommune": null,
+          "erwartet": "lk:1"
+        },
+        {
+          "name": "Sitzung des Schul-, Jugend- und Sozialausschusses",
+          "kommune": null,
+          "erwartet": "lk:2"
+        },
+        {
+          "name": "Sitzung des Ausschusses für Soziales, Jugend und Sport",
+          "kommune": null,
+          "erwartet": "lk:3"
+        },
+        {
+          "name": "Sitzung Jugendhilfeausschuss",
+          "kommune": null,
+          "erwartet": "lk:4"
+        },
+        {
+          "name": "Sitzung des Kreistages des Landkreises Osnabrück",
+          "kommune": null,
+          "erwartet": "lk:5"
+        },
+        {
+          "name": "Sitzung des Ausschusses für Finanzen und Beteiligungen (12)",
+          "kommune": null,
+          "erwartet": "lk:6"
+        },
+        {
+          "name": "Sitzung des Rates der Stadt Musterstadt (Konstit. Sitzung)",
+          "kommune": null,
+          "erwartet": "lk:0"
+        },
+        {
+          "name": "Fachbereich Finanzen (alt)",
+          "kommune": null,
+          "erwartet": "lk:7"
+        },
+        {
+          "name": "Sitzung des Verwaltungsrates der Sparkasse Musterstadt",
+          "kommune": null,
+          "erwartet": "lk:8"
+        },
+        {
+          "name": "Sitzung der Mitgliederversammlung des Landschaftsverbandes Osnabrücker Land e.V.",
+          "kommune": null,
+          "erwartet": "lk:9"
+        },
+        {
+          "name": "Sitzung des Verwaltungsrates der MaßArbeit kAöR",
+          "kommune": null,
+          "erwartet": "lk:10"
+        },
+        {
+          "name": "Sitzung des Aufsichtrates der Tourismusgesellschaft Osnabrücker Land mbH",
+          "kommune": null,
+          "erwartet": null
+        },
+        {
+          "name": "Kultur-, Sport-  Sozialausschuss",
+          "kommune": null,
+          "erwartet": "lk:12"
+        }
+      ]
+    },
+    {
+      "titel": "aehnlich",
+      "gremien": [
+        {
+          "id": "sg:0",
+          "name": "Samtgemeinderat",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "sg:1",
+          "name": "Jugendforum",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "sg:2",
+          "name": "Gemeinderat",
+          "kommune": null,
+          "mitglieder": 0
+        }
+      ],
+      "faelle": [
+        {
+          "name": "Gemeinderat",
+          "kommune": null,
+          "erwartet": "sg:2"
+        },
+        {
+          "name": "Jugendbeirat",
+          "kommune": null,
+          "erwartet": null
+        },
+        {
+          "name": "Gemeinderat, konstituierende Sitzung",
+          "kommune": null,
+          "erwartet": null
+        },
+        {
+          "name": "Veranstaltung: Tag der Deutschen Einheit/Festvortrag",
+          "kommune": null,
+          "erwartet": null
+        }
+      ]
+    },
+    {
+      "titel": "amtsportal",
+      "gremien": [
+        {
+          "id": "amt:1",
+          "name": "Gemeindevertretung",
+          "kommune": "Gemeinde Drage",
+          "mitglieder": 1
+        },
+        {
+          "id": "amt:2",
+          "name": "Gemeindevertretung",
+          "kommune": "Gemeinde Bekmünde",
+          "mitglieder": 0
+        },
+        {
+          "id": "amt:3",
+          "name": "Finanzausschuss Heiligenstedten",
+          "kommune": "Gemeinde Heiligenstedten",
+          "mitglieder": 0
+        }
+      ],
+      "faelle": [
+        {
+          "name": "Gemeindevertretung",
+          "kommune": "Gemeinde Drage",
+          "erwartet": "amt:1"
+        },
+        {
+          "name": "Gemeindevertretung",
+          "kommune": "gemeinde bekmünde",
+          "erwartet": "amt:2"
+        },
+        {
+          "name": "Gemeindevertretung",
+          "kommune": null,
+          "erwartet": null
+        },
+        {
+          "name": "Gemeindevertretung",
+          "kommune": "Gemeinde Huje",
+          "erwartet": null
+        },
+        {
+          "name": "Finanzausschuss Heiligenstedten",
+          "kommune": "Gemeinde Heiligenstedten",
+          "erwartet": "amt:3"
+        },
+        {
+          "name": "Finanzausschuss Heiligenstedten",
+          "kommune": "Gemeinde Bekmünde",
+          "erwartet": null
+        },
+        {
+          "name": "Finanzausschuss Heiligenstedten",
+          "kommune": null,
+          "erwartet": "amt:3"
+        }
+      ]
+    },
+    {
+      "titel": "besetzt-zuerst",
+      "gremien": [
+        {
+          "id": "fr:a",
+          "name": "Fraktion Die Linke",
+          "kommune": null,
+          "mitglieder": 0
+        },
+        {
+          "id": "fr:b",
+          "name": "Fraktion Die Linke",
+          "kommune": null,
+          "mitglieder": 1
+        }
+      ],
+      "faelle": [
+        {
+          "name": "Fraktion Die Linke",
+          "kommune": null,
+          "erwartet": "fr:b"
+        }
+      ]
+    }
+  ]
+}

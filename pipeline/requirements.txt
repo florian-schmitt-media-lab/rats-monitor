@@ -1,0 +1,10 @@
+requests
+beautifulsoup4
+google-cloud-storage
+google-cloud-documentai
+pdfminer.six
+pymupdf
+flask
+gunicorn
+PyYAML
+zstandard

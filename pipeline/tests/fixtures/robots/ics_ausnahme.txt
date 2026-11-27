@@ -1,0 +1,4 @@
+# Form: alles gesperrt, nur der ICS-Export frei
+User-agent: *
+Disallow: /
+Allow: /termine/ics/

@@ -1,0 +1,176 @@
+
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de">
+<head>
+
+	<link rel="stylesheet" href="./conf/styles/defaults/responsive/styles.css" />
+	<link rel="stylesheet" href="./conf/styles/defaults/responsive/selectize.css" />
+	
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>ALLRIS - Sitzungsteilnehmer</title>
+	<link rel="shortcut icon" type="image/x-icon" href="./images/ALLRIS.ico" />
+	<meta name="description" content="3.9.5 (240514m)" />
+	<meta name="infoID" content=" 33.3950002.0" />
+	<meta name="language" content="de" />
+	<meta name="keywords" content="Ratsinformationssystem, Ratsinfo, Sitzungsdienst, ALLRIS" />
+	<meta name="classification" content="Government" />
+	<meta name="rating" content="Safe For Kids" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="text/javascript" src="./opt/scripting/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="./opt/scripting/jquery-accessibleMegaMenu.js"></script>
+    <script type="text/javascript" src="./opt/scripting/trap-focus.js"></script>
+	<script type="text/javascript" charset="UTF-8" src="./opt/scripting/selectize.js"></script>
+	<script type="text/javascript" src="./opt/scripting/selectize-plugin-a11y.js"></script>
+    <script type="text/javascript" src="./opt/scripting/allrisnet.js"></script>
+</head>
+
+<body onload="highlightInitalFromSearchfield();" style="overflow: visible; position: relative;">
+	<div id="allris" class="kp020 normal">
+		<div id="cookieDialog" class="cookie-message" role="dialog" aria-label="Diese Seite verwendet Cookies, um Ihnen einen optimalen Service zu bieten." style="display: none;">
+			<h2 id="cookieConsent">Diese Seite verwendet Cookies, um Ihnen einen optimalen Service zu bieten.</h2>
+			<div id="datenschutzURL"><a target="_blank" title="zur Datenschutzerklärung" href="http://www.cc-egov.de/datenschutz">Mehr dazu in unserer Datenschutzerklärung.</a></div>
+			<button id="cookieMessageBtn" title="Cookie Hinweis ausblenden">OK</button>
+		</div>
+		<ul id="skipLinks"></ul>
+
+
+		<div id="top">
+			<span class="simpletooltip_container"><a id="logo" target="_blank" class="js-simple-tooltip" tabindex="0" href="https://www.landkreis-osnabrueck.de" aria-describedby="label_simpletooltip_hij3vle0ti"></a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_hij3vle0ti" role="tooltip" aria-hidden="true">zur Homepage</span></span>
+			
+			<button id="menuZeigen" aria-label="Menü zeigen"></button>
+			<button id="menuVerbergen" aria-label="Menü verbergen"></button>
+			<div id="search">
+				<form id="searchform" method="post" action="yw040_r.asp" aria-label="Suchen">
+					<div style="width:0px;height:0px;position:absolute;left:-100px;top:-100px;overflow:hidden" class="hidden-fields">
+					<input type="text" tabindex="-1" autocomplete="off"><input type="submit" tabindex="-1" name="p::submit" onclick=" var b=document.getElementById('submitSearchButton'); if (b!=null&amp;&amp;b.onclick!=null&amp;&amp;typeof(b.onclick) != 'undefined') {  var r = Wicket.bind(b.onclick, b)(); if (r != false) b.click(); } else { b.click(); };  return false;"></div>
+					<input type="search" class="searchtext" onchange="highlightAll(this.value);" onkeyup="highlightAll(this.value);" value="" name="ds" id="searchfield" placeholder="Suchen" aria-labelledby="submitSearchButton">
+					<input type="submit" class="searchsubmit" value="Suchen" name="p::submit" id="submitSearchButton">
+				</form>
+			</div>
+		</div>
+
+
+
+		<div id="navigation">
+			<nav id="navMenu" class="menubar" tabindex="-1" aria-label="Menüleiste" data-jumplink="Zum Menü">
+				<ul class="nav-menu js-nav-menu" id="accessible-megamenu-label-1">
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-1" role="button" aria-controls="accessible-megamenu-menu-2" aria-expanded="false" tabindex="0">Organisation</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-2" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-1">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="pa021_r.asp" data-simpletooltip-text="Kreistag" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-2" tabindex="0">Kreistag</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-2" role="tooltip" aria-hidden="true">Kreistag</span></span></li>								<li><span class="simpletooltip_container"><a href="au010_r.asp?T1=Aussch%FCsse&amp;AU=Aussch%FCsse&amp;SORTVON=0&amp;SORTBIS=30" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-3" tabindex="0">Ausschüsse</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-3" role="tooltip" aria-hidden="true"></span></span></li>								<li><span class="simpletooltip_container"><a href="au010_r.asp?T1=sonstige+Gremien&amp;AU=sonstige+Gremien&amp;SORTVON=31&amp;SORTBIS=70" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-4" tabindex="0">sonstige Gremien</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-4" role="tooltip" aria-hidden="true"></span></span></li>								<li><span class="simpletooltip_container"><a href="fr010_r.asp?T1=Fraktionen+%26+Gruppen&amp;FR=Fraktionen+%26+Gruppen&amp;SORTVON=0&amp;SORTBIS=90" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-5" tabindex="0">Fraktionen & Gruppen</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-5" role="tooltip" aria-hidden="true"></span></span></li>							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-3" role="button" aria-controls="accessible-megamenu-menu-4" aria-expanded="false" tabindex="0">Sitzungen</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-4" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-3">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="si010_r.asp" data-simpletooltip-text="Sitzungen im Überblick" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-6" tabindex="0">Kalender</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-6" role="tooltip" aria-hidden="true">Sitzungen im Überblick</span></span></li>								<li><span class="simpletooltip_container"><a href="si018_r.asp" data-simpletooltip-text="Sitzungen in der Übersicht" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-7" tabindex="0">Übersicht</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-7" role="tooltip" aria-hidden="true">Sitzungen in der Übersicht</span></span></li>							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-5" role="button" aria-controls="accessible-megamenu-menu-6" aria-expanded="false" tabindex="0">Recherche</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-6" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-5">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="yw040_r.asp" data-simpletooltip-text="Volltextsuche" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-8" tabindex="0">Volltext</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-8" role="tooltip" aria-hidden="true">Volltextsuche</span></span></li>							</ul>
+						</div>
+					</li>
+				</ul>
+			</nav>
+			<nav id="navIcon" class="iconbar" tabindex="-1" aria-label="Symbolleiste" data-jumplink="Zum Symbolmenü">
+				<ul class="nav-menu js-nav-menu" id="accessible-megamenu-menu-7">
+				</ul>
+			</nav>
+		</div>
+		<div id="subnavi">
+			<nav id="path" tabindex="-1" aria-label="Sie sind hier" data-jumplink="Zur Brotkrumennavigation">
+			<ul>
+				<li>Sie sind hier:<strong><span class="breadCrumbBar"><span>Organisation</span><span><span aria-hidden="true"> &gt; </span><a class="disable" aria-current="location">Sitzungsteilnehmer</a></span></span></strong> </li>
+			</ul>
+			</nav>
+		</div>
+		<main id="pageContent" tabindex="-1" aria-label="Seiteninhalt" data-jumplink="Zum Inhalt">
+			<div id="header">
+				<h1 class="title">Monika Abendroth</h1>
+			</div>
+			<div class="clear"></div>
+			<div id="mainContent">
+				<div class="titleedPanel">
+					<div class="panelHeading">
+						<h2>Anschrift</h2>
+					</div>
+					<div class="profilePic">
+						<img src="images/kp/kp31.jpg" alt="Monika Abendroth" style="max-width: 150px; width: auto; max-height: 200px; height: auto;"/>
+					</div>			
+					<div id="adinfos">
+						<div class="text4">Frau</div>
+						<div class="text4">Monika Abendroth</div>
+
+						<div class="text4">Musterstr. 1</div>
+						<div class="text4">00000 Musterort</div>
+						<dl class="text4">
+							<dt><img src="images/responsive/telefon.svg" alt="Telefon privat" class="icon"/></dt><dd>0000 000000</dd>
+						</dl>
+						<dl class="text4">
+							<dt><img src="images/responsive/email.svg" alt="E-Mail privat" class="icon"/></dt><dd><a href="&#77;&#97;&#73;&#108;&#116;&#79;:&#109;&#46;&#109;&#117;&#115;&#116;&#101;&#114;&#64;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#46;&#111;&#114;&#103;" title="Mail an Monika Abendroth schreiben">&#109;&#46;&#109;&#117;&#115;&#116;&#101;&#114;&#64;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#46;&#111;&#114;&#103;</a></dd>
+						</dl>
+						<div class="text4">Beruf: Musterberuf</div>
+					</div>
+				</div>
+				<div>
+					<div class="titleedPanel">
+					<form action="kp020_r.asp?KPLFDNR=31" method="post">
+						<div class="panelHeading inputHeading">
+							<h2 class="inlineHeading">
+								<label class="dateLabel">Mitarbeit am</label>
+							</h2>
+							<input type="hidden" name="history" value="switch"/>
+							<input type="date" aria-label="Datum auswählen" value="2026-07-10" name="tsText" class="customDateTextField"/>
+							<button type="submit" name="showMg">Anzeigen</button>
+							<button type="submit" name="showMgAll">Heute und früher</button>
+						</div>
+					</form>
+						<div class="list">
+							<table class="tree-theme-human mgTable dataTable stickyHeader">
+								<thead>
+									<tr class="headers">
+										<th scope="col">Name</th>
+										<th scope="col"></th>
+										<th scope="col"></th>
+									</tr>
+								</thead>
+								<tbody>
+								<tr class="even"><td class="gruppe" colspan="3"><div>Kreistag</div></td></tr>
+								<tr class="even">		<td><div><a href="pa020_r.asp?PALFDNR=1">Kreistag des Landkreises Osnabrück</a></div></td>		<td><div>Kreistagsmitglied</div></td>		<td><div>seit 01.11.2011</div></td></tr>
+								<tr class="even"><td class="gruppe" colspan="3"><div>Fraktionen & Gruppen</div></td></tr>								<tr class="even">		<td><div><a href="fr020_r.asp?FRLFDNR=2&amp;altoption=Fraktion">SPD-Fraktion</a></div></td>		<td><div>Fraktionsmitglied</div></td>		<td><div>seit 01.11.2011</div></td>	</tr>								<tr class="even">		<td><div><a href="fr020_r.asp?FRLFDNR=8&amp;altoption=Fraktion">SPD/UWG-Gruppe</a></div></td>		<td><div>Gruppenmitglied</div></td>		<td><div>seit 01.11.2011</div></td>	</tr>
+								<tr class="even"><td class="gruppe" colspan="3"><div>Ausschüsse</div></td></tr>								<tr class="even">		<td><div><a href="au020_r.asp?AULFDNR=11&amp;altoption=Gremium">Ausschuss für Kinder, Jugend und Familie</a></div></td>		<td><div>Vertreter/in im Ausschuss</div></td>		<td><div>seit 01.11.2021</div></td>	</tr>								<tr class="odd">		<td><div><a href="au020_r.asp?AULFDNR=8&amp;altoption=Gremium">Ausschuss für Umwelt und Energie</a></div></td>		<td><div>Ausschussmitglied</div></td>		<td><div>seit 01.11.2021</div></td>	</tr>								<tr class="even">		<td><div><a href="au020_r.asp?AULFDNR=9&amp;altoption=Gremium">Ausschuss für Gesundheit</a></div></td>		<td><div>Ausschussmitglied</div></td>		<td><div>seit 01.11.2021</div></td>	</tr>								<tr class="even"><td class="gruppe" colspan="3"><div>Sonstige Gremien - Abwicklung über ALLRIS - Landkreisseitige Gremienbesetzung</div></td></tr>								<tr class="even">		<td><div><a href="au020_r.asp?AULFDNR=17&amp;altoption=Gremium">AWIGO Abfallwirtschaft Landkreis Osnabrück GmbH - Aufsichtsrat</a></div></td>		<td><div>Vertreter/in im Aufsichtsrat</div></td>		<td><div>seit 15.11.2021</div></td>	</tr>								<tr class="odd">		<td><div><a href="au020_r.asp?AULFDNR=20&amp;altoption=Gremium">Volkshochschule Osnabrücker Land gGmbH - Aufsichtsrat</a></div></td>		<td><div>Vertreter/in im Aufsichtsrat</div></td>		<td><div>seit 15.11.2021</div></td>	</tr>								<tr class="even"><td class="gruppe" colspan="3"><div>Sonstige Gremien - Abwicklung ohne ALLRIS - Landkreisseitige Gremienbesetzung</div></td></tr>								<tr class="even">		<td><div><a href="au020_r.asp?AULFDNR=89&amp;altoption=Gremium">Sparkassenzweckverband Osnabrück - Verbandsversammlung</a></div></td>		<td><div>Mitglied</div></td>		<td><div>seit 15.11.2021</div></td>	</tr>								<tr class="odd">		<td><div><a href="au020_r.asp?AULFDNR=77&amp;altoption=Gremium">Kreismusikschule Osnabrück e.V. - Mitgliederversammlung</a></div></td>		<td><div>stellvertretendes Mitglied</div></td>		<td><div>seit 15.11.2021</div></td>	</tr>								<tr class="even">		<td><div><a href="au020_r.asp?AULFDNR=53&amp;altoption=Gremium">Kreismusikschule Osnabrück e.V. - Vorstand</a></div></td>		<td><div>stellvertretendes Mitglied</div></td>		<td><div>seit 15.11.2021</div></td>	</tr>								<tr class="odd">		<td><div><a href="au020_r.asp?AULFDNR=55&amp;altoption=Gremium">Landschaftsverband Osnabrücker Land e.V. - Mitgliederversammlung</a></div></td>		<td><div>stellvertretendes Mitglied</div></td>		<td><div>seit 26.08.2024</div></td>	</tr>								<tr class="even">		<td><div><a href="au020_r.asp?AULFDNR=60&amp;altoption=Gremium">Naturschutzstiftung des Landkreises Osnabrück - Kuratorium</a></div></td>		<td><div>stellvertretendes Mitglied</div></td>		<td><div>seit 15.11.2021</div></td>	</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</main>
+		<div id="footer">
+			<span><a target="_blank" title="zur Datenschutzerklärung" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/datenschutz">Datenschutz</a></span>
+
+			<span class="paging_separator">|</span>
+
+			<span><a target="_blank" title="zum Impressum" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/impressum-und-oeffnungszeiten">Impressum</a></span>
+
+			<span class="paging_separator">|</span>
+
+			<span><a target="_blank" title="zum Kontaktformular" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/kontakt">Kontakt</a></span>
+
+
+			<span class="simpletooltip_container nachoben">
+				<button id="backToTop" class="js-simple-tooltip" title="nach oben"></button>
+			</span>
+		</div>
+
+	</div>
+
+</body>
+</html>

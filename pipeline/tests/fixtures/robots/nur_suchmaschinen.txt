@@ -1,0 +1,9 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: bingbot
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: *
+Disallow: /

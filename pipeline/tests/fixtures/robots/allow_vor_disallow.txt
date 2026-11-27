@@ -1,0 +1,5 @@
+# Allow vor Disallow: die längste Regel gilt, nicht die erste
+User-agent: *
+Allow: /
+Disallow: /pdf_melle
+Crawl-delay: 2

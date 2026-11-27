@@ -1,0 +1,18 @@
+# Redaktionelle Merge-Overrides fuer das Personen-Feature.
+#
+# Wird von build_personen_index.py gelesen (force_split VOR force_same angewandt).
+# Jede Zeile ist ein Paar von personen.id-Werten ("<slug>:<source_id>"). IDs findest
+# du im Profil-JSON (quellen[].slug + source_id) oder in der DB (SELECT id FROM personen).
+#
+# Beispiel-IDs (auskommentiert lassen, bis wirklich benoetigt):
+
+force_same:        # bewusst ZUSAMMENfuehren (trotz schwacher/fehlender Heuristik)
+  # - ["lkos:1000123", "melle:54"]
+  # Tina Haltermann: Bürgermeisterin der Gemeinde Sylt, im Amt Landschaft Sylt als
+  # „Leitende Verwaltungsbeamtin" geführt (Sylt verwaltet das Amt). Die Merge-
+  # Regeln trennen die beiden Portale seit 2026-09-29 (keine Partei, nicht
+  # verschachtelt).
+  - ["gemeindesylt:738", "amtsylt:294"]
+
+force_split:       # bewusst TRENNEN (gleicher Name, nachweislich andere Person)
+  # - ["bersenbrueck:Max_Mustermann", "badessen:Max_Mustermann"]

@@ -1,0 +1,569 @@
+
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de">
+<head>
+
+	<link rel="stylesheet" href="./conf/styles/defaults/responsive/styles.css" />
+	<link rel="stylesheet" href="./conf/styles/defaults/responsive/selectize.css" />
+	
+	<meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+	<title>ALLRIS - Sitzung</title>
+	<link rel="shortcut icon" type="image/x-icon" href="./images/ALLRIS.ico" />
+	<meta name="description" content="3.9.5 (240514m)" />
+	<meta name="infoID" content=" 33.3950002.0" />
+	<meta name="language" content="de" />
+	<meta name="keywords" content="Ratsinformationssystem, Ratsinfo, Sitzungsdienst, ALLRIS" />
+	<meta name="classification" content="Government" />
+	<meta name="rating" content="Safe For Kids" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script type="text/javascript" src="./opt/scripting/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="./opt/scripting/jquery-accessibleMegaMenu.js"></script>
+    <script type="text/javascript" src="./opt/scripting/trap-focus.js"></script>
+	<script type="text/javascript" charset="UTF-8" src="./opt/scripting/selectize.js"></script>
+	<script type="text/javascript" src="./opt/scripting/selectize-plugin-a11y.js"></script>
+    <script type="text/javascript" src="./opt/scripting/allrisnet.js"></script>
+</head>
+
+<body onload="highlightInitalFromSearchfield();" style="overflow: visible; position: relative;">
+	<div id="allris" class="to010 normal">
+		<div id="cookieDialog" class="cookie-message" role="dialog" aria-label="Diese Seite verwendet Cookies, um Ihnen einen optimalen Service zu bieten." style="display: none;">
+			<h2 id="cookieConsent">Diese Seite verwendet Cookies, um Ihnen einen optimalen Service zu bieten.</h2>
+			<div id="datenschutzURL"><a target="_blank" title="zur Datenschutzerklärung" href="http://www.cc-egov.de/datenschutz">Mehr dazu in unserer Datenschutzerklärung.</a></div>
+			<button id="cookieMessageBtn" title="Cookie Hinweis ausblenden">OK</button>
+		</div>
+		<ul id="skipLinks"></ul>
+
+
+		<div id="top">
+			<span class="simpletooltip_container"><a id="logo" target="_blank" class="js-simple-tooltip" tabindex="0" href="https://www.landkreis-osnabrueck.de" aria-describedby="label_simpletooltip_hij3vle0ti"></a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_hij3vle0ti" role="tooltip" aria-hidden="true">zur Homepage</span></span>
+			
+			<button id="menuZeigen" aria-label="Menü zeigen"></button>
+			<button id="menuVerbergen" aria-label="Menü verbergen"></button>
+			<div id="search">
+				<form id="searchform" method="post" action="yw040_r.asp" aria-label="Suchen">
+					<div style="width:0px;height:0px;position:absolute;left:-100px;top:-100px;overflow:hidden" class="hidden-fields">
+					<input type="text" tabindex="-1" autocomplete="off"><input type="submit" tabindex="-1" name="p::submit" onclick=" var b=document.getElementById('submitSearchButton'); if (b!=null&amp;&amp;b.onclick!=null&amp;&amp;typeof(b.onclick) != 'undefined') {  var r = Wicket.bind(b.onclick, b)(); if (r != false) b.click(); } else { b.click(); };  return false;"></div>
+					<input type="search" class="searchtext" onchange="highlightAll(this.value);" onkeyup="highlightAll(this.value);" value="" name="ds" id="searchfield" placeholder="Suchen" aria-labelledby="submitSearchButton">
+					<input type="submit" class="searchsubmit" value="Suchen" name="p::submit" id="submitSearchButton">
+				</form>
+			</div>
+		</div>
+
+
+
+		<div id="navigation">
+			<nav id="navMenu" class="menubar" tabindex="-1" aria-label="Menüleiste" data-jumplink="Zum Menü">
+				<ul class="nav-menu js-nav-menu" id="accessible-megamenu-label-1">
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-1" role="button" aria-controls="accessible-megamenu-menu-2" aria-expanded="false" tabindex="0">Organisation</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-2" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-1">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="pa021_r.asp" data-simpletooltip-text="Kreistag" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-2" tabindex="0">Kreistag</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-2" role="tooltip" aria-hidden="true">Kreistag</span></span></li>								<li><span class="simpletooltip_container"><a href="au010_r.asp?T1=Aussch%FCsse&amp;AU=Aussch%FCsse&amp;SORTVON=0&amp;SORTBIS=30" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-3" tabindex="0">Ausschüsse</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-3" role="tooltip" aria-hidden="true"></span></span></li>								<li><span class="simpletooltip_container"><a href="au010_r.asp?T1=sonstige+Gremien&amp;AU=sonstige+Gremien&amp;SORTVON=31&amp;SORTBIS=70" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-4" tabindex="0">sonstige Gremien</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-4" role="tooltip" aria-hidden="true"></span></span></li>								<li><span class="simpletooltip_container"><a href="fr010_r.asp?T1=Fraktionen+%26+Gruppen&amp;FR=Fraktionen+%26+Gruppen&amp;SORTVON=0&amp;SORTBIS=90" data-simpletooltip-text="" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-5" tabindex="0">Fraktionen & Gruppen</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-5" role="tooltip" aria-hidden="true"></span></span></li>							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-3" role="button" aria-controls="accessible-megamenu-menu-4" aria-expanded="false" tabindex="0">Sitzungen</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-4" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-3">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="si010_r.asp" data-simpletooltip-text="Sitzungen im Überblick" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-6" tabindex="0">Kalender</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-6" role="tooltip" aria-hidden="true">Sitzungen im Überblick</span></span></li>								<li><span class="simpletooltip_container"><a href="si018_r.asp" data-simpletooltip-text="Sitzungen in der Übersicht" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-7" tabindex="0">Übersicht</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-7" role="tooltip" aria-hidden="true">Sitzungen in der Übersicht</span></span></li>							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<a class="parent" href="#" id="accessible-megamenu-menu-5" role="button" aria-controls="accessible-megamenu-menu-6" aria-expanded="false" tabindex="0">Recherche</a>
+						<div class="sub-nav" id="accessible-megamenu-menu-6" role="region" aria-expanded="false" aria-hidden="true" aria-labelledby="accessible-megamenu-menu-5">
+							<ul class="sub-nav-group">
+								<li><span class="simpletooltip_container"><a href="yw040_r.asp" data-simpletooltip-text="Volltextsuche" class="js-simple-tooltip" aria-describedby="label_simpletooltip_label-8" tabindex="0">Volltext</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_label-8" role="tooltip" aria-hidden="true">Volltextsuche</span></span></li>							</ul>
+						</div>
+					</li>
+				</ul>
+			</nav>
+			<nav id="navIcon" class="iconbar" tabindex="-1" aria-label="Symbolleiste" data-jumplink="Zum Symbolmenü">
+				<ul class="nav-menu js-nav-menu" id="accessible-megamenu-menu-7">
+					<li class="nav-item"><a href="to010_r.asp?SILFDNR=1540&amp;selfAction=Termin exportieren&amp;template=ics"><img src="images/responsive/outlook_logo.svg" alt="Sitzungstermin im Outlook-kompatiblen Format exportieren" role="presentation"><span class="iconSubtitle">Sitzungstermin im Outlook-kompatiblen Format exportieren</span></a></li>
+				</ul>
+			</nav>
+		</div>
+		<div id="subnavi">
+			<nav id="path" tabindex="-1" aria-label="Sie sind hier" data-jumplink="Zur Brotkrumennavigation">
+			<ul>
+				<li>Sie sind hier:<strong><span class="breadCrumbBar"><span>Sitzungen</span><span><span aria-hidden="true"> &gt; </span><a class="disable" aria-current="location">Sitzung</a></span></span></strong> </li>
+			</ul>
+			</nav>
+		</div>
+		<main id="pageContent" tabindex="-1" aria-label="Seiteninhalt" data-jumplink="Zum Inhalt">
+			<div id="header">
+				<h1 class="title">Kreistag des Landkreises Osnabrück - 29.06.2026</h1>
+			</div>
+			<div id="head">
+				<div id="headLeft">
+					<div class="spaceHeadLeft"></div>
+					<div class="headLeftInner roundedBorder">
+						<div class="row">
+							<div class="colTitle">
+								<div class="label">
+									<a aria-describedby="sibetreff">Betreff:</a>
+								</div>
+							</div>
+							<div class="colEntry3">
+								<span class="text4" id="sibetreff">Sitzung des Kreistages des Landkreises Osnabrück</span>
+							</div>
+						</div>
+						<div class="row">
+							<div class="colTitle">
+								<div class="label">
+									<a aria-describedby="sigremium">Gremium:</a>
+								</div>
+							</div>
+							<div class="colEntry3">
+								<span class="text4" id="sigremium"><a href="pa020_r.asp?history=switch&amp;tsDD=29&amp;tsMM=6&amp;tsYYYY=2026&amp;PALFDNR=1">Kreistag des Landkreises Osnabrück</a></span>
+							</div>
+						</div>
+						<div class="row">
+							<div class="colTitle">
+								<div class="label">
+									<a aria-describedby="sidatum">Datum:</a>
+								</div>
+							</div>
+							<div class="colEntry">
+								<span class="text4" id="sidatum"><a href="si010_r.asp?DD=29&amp;MM=6&amp;YY=2026">Mo, 29.06.2026</a></span>
+							</div>
+							<div class="colTitle">
+								<div class="label">
+									<a aria-describedby="sistat">Status:</a>
+								</div>
+							</div>
+							<div class="colEntry">
+								<span class="text4" id="sistat">öffentlich/nichtöffentlich</span>
+							</div>
+						</div>
+						<div class="row">
+							<div class="colTitle">
+								<div class="label">
+									<a aria-describedby="sizeit">Uhrzeit:</a>
+								</div>
+							</div>
+							<div class="colEntry">
+								<span class="text4" id="sizeit">15:02 - 20:53</span>
+							</div>
+							<div class="colTitle">
+								<div class="label">
+									<a aria-describedby="sianlass">Anlass:</a>
+								</div>
+							</div>
+							<div class="colEntry">
+								<span class="text4" id="sianlass">Sitzung</span>
+							</div>
+						</div>
+			<div class="row" id="id75">
+				<div class="colTitle">
+					<div class="label">Raum:</div>
+				</div>
+				<div class="colEntry">
+					<span class="text4" id="siraum">Aula Artland Gymnasium Quakenbrück</span>
+				</div>
+				<div class="colTitle">
+					<div class="label">Ort:</div>
+				</div>
+				<div class="colEntry">
+					<span class="text4" id="siort">Am Deich 20, 49610 Quakenbrück</span>
+				</div>
+			</div>
+
+					</div>
+				</div>
+				<div id="headRight">
+					<aside tabindex="-1" id="anlagenHeaderPanel" class="attachments" data-jumplink="Zu Anlagen">
+						<div class="frameHeader">
+							<span>Anlagen</span>
+						</div>
+						<div class="headRightInner roundedBorder">
+							<span class="simpletooltip_container"><a href="___tmp/tmp/00000000/beispiel/anlage-01.pdf" target="_blank" data-simpletooltip-text="Öffnet Anlage '2026-06-29 Kreistag TOP 03 Haushalt 2027 sichern - Zukunft gestalten.pdf' in neuem Fenster" class="js-simple-tooltip attlink pdf" tabindex="0">2026-06-29 Kreistag TOP 03 Haushalt 2027 sichern - Zukunft gestalten.pdf</a></span>
+						</div>
+					</aside>
+				</div>
+			</div>
+			<div class="clear"></div>
+			<div id="mainContent">
+				<div class="compFull roundedBorder">
+					<div id="toTable" class="tree-theme-human">
+<table class="dataTable captionVisible stickyHeader toTable">
+	<caption>Tagesordnung</caption>
+<table class="dataTable captionVisible stickyHeader toTable">
+	<caption>Tagesordnung</caption>
+	<thead>
+		<tr class="headers">
+			<th class="tonr" scope="col"><span>TOP</span></th>
+			<th class="tobetreff" scope="col"><span>Betreff</span></th>
+			<th scope="col"><span role="img" aria-label="Anlagen zu" class="anlagenImg"></span></th>
+			<th class="tovonr" scope="col"><span>Vorlage</span></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23716" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23716#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg1" tabindex="0">Ö 1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg1" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Sitzungseröffnung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23717" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23717#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg2" tabindex="0">Ö 1.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg2" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Eröffnung der Sitzung, Feststellung der ordnungsgemäßen Ladung und der Beschlussfähigkeit</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23718" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23718#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg3" tabindex="0">Ö 1.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg3" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Feststellung der Tagesordnung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23719" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23719#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg4" tabindex="0">Ö 2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg4" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Genehmigung des Protokolls der Sitzung vom <a href="si010_r.asp?YY=2026&amp;MM=04&amp;DD=27" title="Sitzungskalender 04/2026 anzeigen">27.04.2026</a></td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23786" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23786#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg5" tabindex="0">Ö 3</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg5" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Haushalt 2027 sichern - Zukunft gestalten</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23746" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23746#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg6" tabindex="0">Ö 4</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg6" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Wahl einer Kreisrätin/eines Kreisrats für den Vorstandsbereich II</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23749" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23749#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg7" tabindex="0">Ö 5</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg7" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Ab- und Neuberufung der Wahlleitung für die Kommunalwahlperiode 2026-2031, die Kreiswahl 2026, die Direktwahl der Landrätin oder des Landrats  am <a href="si010_r.asp?YY=2026&amp;MM=09&amp;DD=13" title="Sitzungskalender 09/2026 anzeigen">13.09.2026</a> sowie eine mögliche Stichwahl am 27. September 2026</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3974">VO/2026/154</a></td>
+		</tr>
+		<tr class="even numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23748" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23748#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg8" tabindex="0">Ö 6</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg8" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Vertreterinnen sowie Vertreter des Landkreises Osnabrück in Unternehmen, Einrichtungen, Vereinen und Verbänden</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3971">VO/2026/151</a></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23818" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23818#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg9" tabindex="0">Ö 7</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg9" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Umbesetzung in den Gremien der Beteiligungen</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23752" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23752#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg10" tabindex="0">Ö 7.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg10" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Vorlage der Verwaltung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3979">VO/2026/159</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23817" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23817#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg11" tabindex="0">Ö 7.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg11" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Beschlussempfehlung des Kreisausschusses</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3991">VO/2026/159-1</a></td>
+		</tr>
+		<tr class="even numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23758" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23758#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg12" tabindex="0">Ö 8</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg12" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Mindestens eine I-Gruppe für jede Kita</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23730" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23730#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg13" tabindex="0">Ö 8.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg13" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Antrag SPD/UWG Gruppe</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3954">VO/2026/118-1</a></td>
+		</tr>
+		<tr class="even numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23731" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23731#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg14" tabindex="0">Ö 8.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg14" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Geänderter Beschlussvorschlag des Ausschusses für Kinder, Jugend und Familie zum Antrag der SPD/UWG Gruppe: Mindestens eine I-Gruppe für jede Kita</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3966">VO/2026/118-2</a></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23788" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23788#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg15" tabindex="0">Ö 9</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg15" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Datenlage Oberstufe IGS Bramsche</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23745" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23745#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg16" tabindex="0">Ö 9.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg16" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Ursprüngliche Vorlage der Verwaltung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3960">VO/2026/144</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23787" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23787#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg17" tabindex="0">Ö 9.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg17" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Ergänzte Vorlage der Verwaltung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3985">VO/2026/144-1</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23794" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23794#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg18" tabindex="0">Ö 9.3</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg18" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Antrag der SPD/UWG-Gruppe und der Fraktion Bündnis 90/Die Grünen</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3986">VO/2026/144-2</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23740" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23740#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg19" tabindex="0">Ö 10</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg19" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Fortführung der Programme "Sozialpädagogen an Schulen" und "Zuschusssystem - Sozialpädagogen an Schulen"</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3951">VO/2026/136</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23741" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23741#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg20" tabindex="0">Ö 11</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg20" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Schulsozialarbeit an Gymnasien und Förderschulen ab Januar 2027</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3952">VO/2026/137</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23738" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23738#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg21" tabindex="0">Ö 12</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg21" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Rettungsdienst und Krankentransport im Landkreis Osnabrück; Vereinbarung von Rettungsdienstbudgets mit den Beauftragten
+</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3945">VO/2026/130</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23728" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23728#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg22" tabindex="0">Ö 13</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg22" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Übernahme der Ausschreibung eines Wechselladerfahrzeugs für die Stadt Georgsmarienhütte als einmalige freiwillige Leistung im Rahmen der Umsetzung des Fahrzeugkonzepts der Kreisfeuerwehr Osnabrück</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3911">VO/2026/096</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23760" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23760#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg23" tabindex="0">Ö 14</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg23" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Umgang mit der Asiatischen Hornisse im Landkreis Osnabrück</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23742" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23742#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg24" tabindex="0">Ö 14.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg24" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Antrag des Kreistagsabgeordneten Herrn Queckemeyer: Asiatische Hornisse (Vespa velutina) - Landkreis Osnabrück handelt frühzeitig zum Schutz der Imker und der heimischen Artenvielfalt</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3953">VO/2026/138</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23743" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23743#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg25" tabindex="0">Ö 14.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg25" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Antrag der CDU-Fraktion und der SPD/UWG-Gruppe: Bekämpfung der Asiatischen Hornisse</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3968">VO/2026/138-1</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23744" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23744#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg26" tabindex="0">Ö 14.3</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg26" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Antrag der Fraktion B90/Die Grünen: Umgang mit invasiven Arten - Managementkonzept und Informationskampagne zur Asiatischen Hornisse im Landkreis Osnabrück</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3970">VO/2026/138-2</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23815" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23815#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg27" tabindex="0">Ö 14.4</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg27" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Geänderte Beschlussempfehlung: Antrag der CDU-Fraktion und der SPD/UWG-Gruppe</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3990">VO/2026/138-3</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23726" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23726#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg28" tabindex="0">Ö 15</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg28" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Herausnahme einer Fläche aus dem Landschaftsschutzgebiet "Teutoburger Wald" (LSG-OS 49) im Gebiet der Stadt Dissen a.T.W.</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3906">VO/2026/092</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23727" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23727#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg29" tabindex="0">Ö 16</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg29" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Herausnahme einer Fläche aus dem Landschaftsschutzgebiet "Naturpark Nördlicher Teutoburger Wald - Wiehengebirge" (LSG-OS 01) im Gebiet der Gemeinde Hagen a.T.W.</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3907">VO/2026/093</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23762" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23762#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg30" tabindex="0">Ö 17</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg30" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Änderung der Richtlinie zur Förderung der medizinischen Versorgung im Landkreis Osnabrück</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23736" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23736#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg31" tabindex="0">Ö 17.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg31" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Ursprüngliche Vorlage der Verwaltung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3943">VO/2026/128</a></td>
+		</tr>
+		<tr class="even numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23772" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23772#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg32" tabindex="0">Ö 17.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg32" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Geänderte Vorlage der Verwaltung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3981">VO/2026/128-1</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23764" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23764#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg33" tabindex="0">Ö 18</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg33" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Änderung der Richtlinie zur Vergabe von Stipendien des Landkreises Osnabrück für Studierende der Humanmedizin im europäischen Ausland</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23737" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23737#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg34" tabindex="0">Ö 18.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg34" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Ursprüngliche Vorlage der Verwaltung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3944">VO/2026/129</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23773" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23773#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg35" tabindex="0">Ö 18.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg35" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Geänderte Vorlage der Verwaltung</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3982">VO/2026/129-1</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23735" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23735#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg36" tabindex="0">Ö 19</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg36" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Vergabe der Generalplanerleistung über diverse Bauinstandhaltungsarbeiten an den Berufsbildenden Schulen Bersenbrück</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3940">VO/2026/125</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23732" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23732#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg37" tabindex="0">Ö 20</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg37" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Mobilitätskonzept 2030 für den Landkreis Osnabrück</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3936">VO/2026/121</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23733" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23733#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg38" tabindex="0">Ö 21</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg38" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Betriebskennzahlen des Lütti-Betriebs im ersten Quartal 2026</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3937">VO/2026/122</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23734" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23734#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg39" tabindex="0">Ö 22</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg39" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Bericht der AG On-Demand-Verkehr im Landkreis Osnabrück</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3939">VO/2026/124</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23761" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23761#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg40" tabindex="0">Ö 23</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg40" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Kreismusikschule</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23750" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23750#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg41" tabindex="0">Ö 23.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg41" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Antrag der CDU-Fraktion: Aufnahme eines Tagesordnungspunktes "Kreismusikschule"</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3977">VO/2026/157</a></td>
+		</tr>
+		<tr class="even numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23729" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23729#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg42" tabindex="0">Ö 24</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg42" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Prüfungsmitteilung des Niedersächsischen Landesrechnungshofes (LRH) - Finanzstatus unter Einbeziehung des Beteiligungsmanagements</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3919">VO/2026/104</a></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23778" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23778#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg43" tabindex="0">Ö 25</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg43" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Fortführung und Weiterentwicklung des internationalen Masterstudiengangs "Food Process and Product Engineering (FPPE)" am Standort des Deutsches Institut für Lebensmitteltechnik (DIL), Quakenbrück</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23747" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23747#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg44" tabindex="0">Ö 25.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg44" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Vorlage der Verwaltung
+</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3967">VO/2026/149</a></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23781" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23781#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg45" tabindex="0">Ö 25.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg45" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Änderungsantrag der SPD/UWG-Gruppe: Rückenwind für das DIL (Deutsche Institut für Lebensmitteltechnik)  
+</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3983">VO/2026/149-1</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23783" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23783#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg46" tabindex="0">Ö 25.3</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg46" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Weitere Informationen zur Vorlage</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23739" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23739#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg47" tabindex="0">Ö 26</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg47" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Beitritt des Landkreises Osnabrück zum Bund der Wasserstoffregionen</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"><a href="vo020_r.asp?VOLFDNR=3950">VO/2026/135</a></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23754" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23754#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg48" tabindex="0">Ö 27</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg48" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Sponsoring: Annahme von Spenden, Schenkungen und ähnlichen Zuwendungen</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23755" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23755#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg49" tabindex="0">Ö 28</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg49" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Verwaltungsbericht der Landrätin</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23756" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23756#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg50" tabindex="0">Ö 29</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg50" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Anfragen und Auskünfte</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23757" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23757#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg51" tabindex="0">Ö 30</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg51" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>Fragen von Einwohnerinnen und Einwohnern</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23791" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23791#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg52" tabindex="0">N 31</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg52" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>(nichtöffentlich)</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+		<tr class="odd numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23813" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23813#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg53" tabindex="0">N 31.1</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg53" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>(nichtöffentlich)</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"></td>
+		</tr>
+		<tr class="even numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23819" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23819#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg54" tabindex="0">N 31.2</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg54" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>(nichtöffentlich)</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"></td>
+		</tr>
+		<tr class="odd numeven">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23751" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23751#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg55" tabindex="0">N 32</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg55" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>(nichtöffentlich)</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr"></td>
+		</tr>
+		<tr class="even numodd">
+			<td class="tonr"><span class="simpletooltip_container"><a id="si1540top23785" href="to010_r.asp?SILFDNR=1540&TOLFDNR=23785#beschluss" data-simpletooltip-text="Auswählen" class="js-simple-tooltip" aria-describedby="label_simpletooltip_pusppvkmg56" tabindex="0">N 33</a><span class="js-simpletooltip simpletooltip" id="label_simpletooltip_pusppvkmg56" role="tooltip" aria-hidden="true"> Auswählen</span></span></td>
+			<td class="tobetreff"><div>(nichtöffentlich)</td>
+			<td class="toanlagen emptyCol"></td>
+			<td class="tovonr emptyCol"></td>
+		</tr>
+	</tbody>
+</table>
+					</div>
+				</div>
+			</div>
+
+		</main>
+		<div id="footer">
+			<span><a target="_blank" title="zur Datenschutzerklärung" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/datenschutz">Datenschutz</a></span>
+
+			<span class="paging_separator">|</span>
+
+			<span><a target="_blank" title="zum Impressum" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/impressum-und-oeffnungszeiten">Impressum</a></span>
+
+			<span class="paging_separator">|</span>
+
+			<span><a target="_blank" title="zum Kontaktformular" class="js-simple-tooltip" href="https://www.landkreis-osnabrueck.de/kontakt">Kontakt</a></span>
+
+
+			<span class="simpletooltip_container nachoben">
+				<button id="backToTop" class="js-simple-tooltip" title="nach oben"></button>
+			</span>
+		</div>
+
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Nur der Python-Code des stuendlichen Laufs gehoert ins Image.
+# Aus frontend/ genau eine Datei: die Ladezeit-Budgets für kalttest.py.
+# `frontend/*` statt `frontend/`: nur so greift die Ausnahme, und node_modules
+# und .next bleiben trotzdem draußen (Docker steigt nur in Ordner ab, auf die
+# eine Ausnahme passen kann).
+frontend/*
+!frontend/perf-budgets.json
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db.bak
+*.db.*.bak
+pdfs/
+_migrate_tmp/
+*.log
+*.csv
+*.zip
+.git/
+.gitignore
+.vscode/
+# WICHTIG: keine Secrets ins Image - Cloud Run bekommt Env-Vars aus der Job-Config,
+# Credentials aus der Service-Account-Identitaet (ADC).
+.env.local
+*.md
+*.html
+.abo-cache/
+.abo-daten/

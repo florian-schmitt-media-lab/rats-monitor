@@ -1,0 +1,40 @@
+# Env / Secrets
+.env
+.env.local
+.env.*.local
+
+# Skill-Credentials (OAuth-Tokens leben nur global unter ~/.claude/skills/)
+.claude/skills/**/credentials*.json
+
+# OS / Editor
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node (verirrter Cache im Repo-Root, frontend/ hat eigene .gitignore)
+node_modules/
+
+# Lokale Daten / Artefakte
+ratsmonitor.db
+ratsmonitor.db-wal
+ratsmonitor.db-shm
+ratsmonitor.db*.bak
+pdfs/
+*.log
+vorlagen_letzte_3_monate.csv
+
+# Lambda-Build-Artefakte (jederzeit per ./build_lambda.sh neu erzeugbar)
+build_lambda/
+lambda.zip
+.vercel
+
+# Lokaler Debug-Output des Personen-Builds (BPI._write_local)
+_local_out/
+
+# Themen-Abo: lokaler Volltext-Cache und die Abos des Prototyp-Services
+.abo-cache/
+.abo-daten/
+

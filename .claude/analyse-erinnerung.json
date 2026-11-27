@@ -1,0 +1,13 @@
+{
+  "oberflaeche": ["frontend/app/*.tsx", "frontend/lib/*.tsx"],
+  "analyse": [
+    "frontend/lib/analytics/*",
+    "frontend/docs/analytics.md",
+    "*posthog_dashboard.py",
+    "*analytics_hogql.py",
+    "*analytics_posthog.py"
+  ],
+  "ausnahmen": ["*.test.tsx", "*.test.ts", "frontend/app/statistik/*", "frontend/app/feedback/*", "frontend/app/api/*"],
+  "pruefung": "cd frontend && pnpm exec vitest run lib/analytics",
+  "regel": "frontend/CLAUDE.md § „Nutzungs-Analyse“ und frontend/docs/analytics.md § „Ein neues Feature instrumentieren“ (Melder + FEATURE_REGISTRY + ggf. ARBEIT_FEATURES, sonst Kommentar `// analytics: <Grund>` in der Datei)"
+}

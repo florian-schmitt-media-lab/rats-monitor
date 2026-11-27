@@ -1,0 +1,30 @@
+# Was der `gcloud run jobs deploy --source`-Upload NICHT hochladen soll.
+# gcloud liest NICHT die .dockerignore (nur die hier) und auch keine
+# verschachtelten .gitignore (z.B. frontend/.gitignore) -> ohne diese Datei würde
+# der ganze frontend/.next-Dev-Build mit hochgeladen und der Upload crasht, sobald
+# der laufende Next-Dev-Server eine transiente Chunk-Datei mitten im Upload ersetzt.
+# Ins Image kommt via Dockerfile nur requirements.txt + *.py — der Rest ist Ballast.
+# Aus frontend/ genau eine Datei (wie .dockerignore): das Dockerfile kopiert
+# frontend/perf-budgets.json für kalttest.py; ohne die Ausnahme scheitert jeder
+# --source-Build an „COPY failed“.
+.git/
+.gitignore
+frontend/*
+!frontend/perf-budgets.json
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db.bak
+*.db.*.bak
+pdfs/
+_migrate_tmp/
+*.log
+*.csv
+*.zip
+.vscode/
+.env.local
+*.md
+*.html
+.abo-cache/
+.abo-daten/

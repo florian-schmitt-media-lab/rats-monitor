@@ -1,0 +1,311 @@
+{
+ "_quelle": "musterstadt ist erfunden: Sätze, Personen, Fraktionen, Daten und Kennungen sind für diese Tests neu formuliert und folgen nur der Satzform, die storyalarm_beleg liest. melle, amtsylt und lkos (Stand 2026-10-12) sowie badrothenfelde, georgsmarienhuette und itzehoeland (Stand 2026-11-26) sind ein Auszug aus data/beschluss-status.json; unverändert bis auf den Bucket-Namen in pdf_url.",
+ "status": {
+  "musterstadt:a01": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2025-04-08",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen die Fraktion Stadtliste, Frau Wiesenkamp, Herrn Ulmenbrook, Frau Krähenfeld und Herrn Dr. Erlenbach-Sturm angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2025-04-08/protokoll.pdf"
+  },
+  "musterstadt:a02": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2025-10-21",
+   "beleg": "Abstimmungsergebnis: Zu Ziffer 2 und 4: Mehrheitlich gegen die Gruppe Ahorn/Birke, Herrn Sonnberg, den Bürgermeister und Frau Haselhoff angenommen Zu Ziffer 1 und 3: Einstimmig bei Enthaltung von Frau Haselhoff und des Bürgermeisters angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2025-10-21/protokoll.pdf"
+  },
+  "musterstadt:a03": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2026-01-27",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen die Stimmen der Fraktion Liste Föhre und der JLFraktion bei Enthaltung von Frau Birkholt abgelehnt",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2026-01-27/protokoll.pdf"
+  },
+  "musterstadt:a04": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2024-12-10",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen Herrn Sonn­ berg und die Fraktion Stadtliste abgelehnt",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2024-12-10/protokoll.pdf"
+  },
+  "musterstadt:a05": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2024-12-10",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen den Bürger­ meister, die Fraktion Liste Linde und Frau Möwenfeld abgelehnt",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2024-12-10/protokoll.pdf"
+  },
+  "musterstadt:a06": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2025-10-21",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen die Fraktion Liste Linde, Frau Hasel- Protokoll über die Sitzung des Rates der Stadt Musterstadt am 21.10.2025 Seite: 11/27 hoff und Herrn Birkholt angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2025-10-21/protokoll.pdf"
+  },
+  "musterstadt:a07": {
+   "ergebnis": "angenommen",
+   "mehrheit": "einstimmig",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2023-09-26",
+   "beleg": "Abstimmungsergebnis: Sitzung des Rates der Stadt Musterstadt vom 26.09.2023 4/15 Einstimmig bei Enthaltung von Frau Krähenfeld angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2023-09-26/protokoll.pdf"
+  },
+  "musterstadt:a08": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2021-04-20",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen Frau Birkholt und die Fraktion Liste Linde bei Enthaltung der Fraktionen Stadtliste und Junge Liste sowie der Gruppe Ahorn/Birke angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2021-04-20/protokoll.pdf"
+  },
+  "musterstadt:a09": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2022-11-29",
+   "beleg": "Abstimmungsergebnis: Zu Ziffer 3: Mehrheitlich gegen die Ratsmitglieder Tannhäuser, Möwenfeld, Krähenfeld und Ulmenbrook bei Enthaltung von Frau Wiesenkamp angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2022-11-29/protokoll.pdf"
+  },
+  "musterstadt:a10": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2025-05-13",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen Herrn Dipl.-Ing. Sonnberg und Frau Prof. Dr. Erlenbach-Sturm bei Enthaltung der Fraktion Liste Birke und von Frau Möwenfeld angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2025-05-13/protokoll.pdf"
+  },
+  "musterstadt:a11": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2026-03-24",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen die Fraktionen Liste Linde und Junge Liste sowie Herrn Bürgermeister Ellerbrock angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2026-03-24/protokoll.pdf"
+  },
+  "musterstadt:a12": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2026-01-27",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen die Stimmen der Fraktion Liste Linde, der JL-Fraktion und der Fraktion Stadtliste abgelehnt",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2026-01-27/protokoll.pdf"
+  },
+  "musterstadt:a13": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ausschuss für Planung und Bauen",
+   "sitzungsdatum": "2024-06-13",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich angenommen gegen die Stimmen der Gruppe Ahorn/Birke",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/bau-2024-06-13/protokoll.pdf"
+  },
+  "musterstadt:a14": {
+   "ergebnis": "angenommen",
+   "mehrheit": "einstimmig",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2025-04-08",
+   "beleg": "Beschluss: Die Stadt tritt dem Zweckverband Musikschule Musterland (ZMM) zum 01.01.2026 bei. Abstimmungsergebnis: Einstimmig angenommen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2025-04-08/protokoll.pdf"
+  },
+  "musterstadt:a15": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2023-09-26",
+   "beleg": "Abstimmungsergebnis: Mehrheitlich gegen die Fraktion Junge Liste angenom­men",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2023-09-26/protokoll.pdf"
+  },
+  "musterstadt:k01": {
+   "ergebnis": "empfohlen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ausschuss für Planung und Bauen",
+   "sitzungsdatum": "2025-11-06",
+   "beleg": "Der Ausschuss empfiehlt die Vorlage (8 Ja-Stimme(n), 3 Gegenstimme(n), 1 Stimmenthaltung(en)).",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/bau-2025-11-06/protokoll.pdf"
+  },
+  "musterstadt:k02": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Musterstadt",
+   "sitzungsdatum": "2025-12-16",
+   "beleg": "Der Antrag findet keine Mehrheit: 0 Ja-Stimme(n), 21 Gegenstimme(n), 4 Stimmenthaltung(en)",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/musterstadt/sitzungen/rat-2025-12-16/protokoll.pdf"
+  },
+  "melle:15493": {
+   "ergebnis": "empfohlen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ausschuss für Planen und Stadtentwicklung",
+   "sitzungsdatum": "2026-08-27",
+   "beleg": "Der Ausschuss empfiehlt mit 6 x Ja und 5 x Nein mehrheitlich folgenden Beschlussvorschlag:",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/melle/sitzungen/7153/protokoll_143843.pdf"
+  },
+  "melle:14182": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Melle",
+   "sitzungsdatum": "2026-02-12",
+   "beleg": "Der Rat der Stadt Melle fasst mit 23 Ja-Stimmen, 13 Nein-Stimmen und zwei Enthaltungen folgenden Beschluss:",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/melle/sitzungen/8248/protokoll_137757.pdf"
+  },
+  "melle:13055": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Melle",
+   "sitzungsdatum": "2025-12-18",
+   "beleg": "Der Rat der Stadt Melle stimmt mit 16 Ja-Stimmen, 15 Nein-Stimmen und zwei Enthaltung folgendem Antrag zu",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/melle/sitzungen/6792/protokoll_135542.pdf"
+  },
+  "melle:12049": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ortsrat Melle-Mitte",
+   "sitzungsdatum": "2025-12-04",
+   "beleg": "Mit 12 Ja-Stimmen und 1 Gegenstimme fasst der Ortsrat mehrheitlich folgenden",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/melle/sitzungen/6786/protokoll_135181.pdf"
+  },
+  "melle:11924": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ortsrat Neuenkirchen",
+   "sitzungsdatum": "2025-09-24",
+   "beleg": "Nach kurzer Diskussion über die Konsequenzen dieses Antrages stimmt der Ortsrat mit 4 JaStimmen und 9 Nein-Stimmen mehrheitlich gegen den t Beschluss",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/melle/sitzungen/6763/protokoll_128490.pdf"
+  },
+  "melle:11797": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat der Stadt Melle",
+   "sitzungsdatum": "2025-10-08",
+   "beleg": "Der Rat der Stadt Melle fasst mehrheitlich mit 29 Ja-Stimmen, zwei Nein-Stimmen und einer Enthaltung folgenden Beschluss: Die Elternbeiträge für die Ferienbetreuung der Grundschulkinder werden ab 2026 erhöht",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/melle/sitzungen/6770/protokoll_129001.pdf"
+  },
+  "badrothenfelde:1356": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat",
+   "sitzungsdatum": "2026-03-05",
+   "beleg": "Abstimmungsergebnis: 12 Jastimmen 5 Neinstimmen 3 Enthaltungen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/badrothenfelde/sitzungen/763/protokoll_23769.pdf"
+  },
+  "georgsmarienhuette:22056": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Rat",
+   "sitzungsdatum": "2025-12-11",
+   "beleg": "Folgender Beschluss wird mehrheitlich bei 30 Ja-Stimmen, einer Nein-Stimme und 5 Enthaltungen gefasst:",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/georgsmarienhuette/sitzungen/13476/protokoll_242018.pdf"
+  },
+  "itzehoeland:6485": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Amtsausschuss",
+   "sitzungsdatum": "2026-10-01",
+   "beleg": "Abstimmungsergebnis: mehrheitlich beschlossen (20 Ja-Stimmen – 2 Nein-Stimmen)",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/itzehoeland/sitzungen/5234/protokoll_112852.pdf"
+  },
+  "amtsylt:2026031706100019": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "List, Gemeindevertretung",
+   "sitzungsdatum": "2026-07-09",
+   "beleg": "Abstimmungsergebnis: 11 Ja-Stimmen 2 Nein-Stimmen 0 Enthaltungen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/amtsylt/sitzungen/2026-Li-GV-137/protokollauszug_2026-Li-GV-137202603170610001915.pdf"
+  },
+  "amtsylt:2026042905100008": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Wenningstedt-Braderup Gemeindevertretung",
+   "sitzungsdatum": "2026-06-08",
+   "beleg": "Abstimmungsergebnis: mehrheitlich angenommen 8 2 0 Ja-Stimmen Nein-Stimmen Enthaltungen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/amtsylt/sitzungen/2026-WE-GV-140/protokollauszug_2026-WE-GV-140202604290510000815.pdf"
+  },
+  "amtsylt:2026141203100004": {
+   "ergebnis": "angenommen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Wenningstedt-Braderup Gemeindevertretung",
+   "sitzungsdatum": "2026-03-23",
+   "beleg": "Abstimmungsergebnis: mehrheitlich angenommen 12 Ja-Stimmen 2 0 Nein-Stimmen Enthaltungen",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/amtsylt/sitzungen/2026-WE-GV-138/protokoll_2026-WE-GV-1388.pdf"
+  },
+  "amtsylt:2026042104100005": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Wenningstedt-Braderup Bauausschuss",
+   "sitzungsdatum": "2026-05-04",
+   "beleg": "Abstimmungsergebnis: mehrheitlich abgelehnt",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/amtsylt/sitzungen/2026-WE-BA-217/protokollauszug_2026-WE-BA-217202604210410000515.pdf"
+  },
+  "lkos:3615": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ausschuss für Soziales, Senioren und Gleichstellung",
+   "sitzungsdatum": "2025-09-10",
+   "beleg": "Abstimmungsergebnis: Einstimmig Ja-Stimmen Nein-Stimmen Enthaltungen : 5 : 8 : 0",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/lkos/sitzungen/1399/protokoll_151727.pdf"
+  },
+  "lkos:3596": {
+   "ergebnis": "abgelehnt",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ausschuss für Gesundheit",
+   "sitzungsdatum": "2025-11-20",
+   "beleg": "Abstimmungsergebnis: Der Antrag wird mehrheitlich abgelehnt. Ja-Stimmen Nein-Stimmen Enthaltungen : 3 : 9 : 3",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/lkos/sitzungen/1431/protokoll_158192.pdf"
+  },
+  "lkos:4010": {
+   "ergebnis": "empfohlen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ausschuss für Planen und Bauen",
+   "sitzungsdatum": "2026-09-03",
+   "beleg": "Abstimmungsergebnis: Ja-Stimmen Nein-Stimmen : 9 : 5 Enthaltungen : 1",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/lkos/sitzungen/1575/protokoll_169017.pdf"
+  },
+  "lkos:3642": {
+   "ergebnis": "empfohlen",
+   "mehrheit": "mehrheitlich",
+   "stufe": "protokoll",
+   "gremium": "Ausschuss für Planen und Bauen",
+   "sitzungsdatum": "2025-09-16",
+   "beleg": "Abstimmungsergebnis: Ja-Stimmen Nein-Stimmen Enthaltungen : 7 : : 6",
+   "pdf_url": "https://storage.googleapis.com/example-ratsmonitor-data/lkos/sitzungen/1416/protokoll_152158.pdf"
+  }
+ }
+}

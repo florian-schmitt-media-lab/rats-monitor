@@ -1,0 +1,35 @@
+{
+  "name": "rats-monitor-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:nur-next": "next dev --port 3106 --hostname 127.0.0.1",
+    "build": "NODE_ENV=test vitest run && next build && node --experimental-strip-types scripts/routen-waechter.mjs",
+    "build:nur-next": "next build",
+    "start": "next start",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^8.2.0",
+    "@vercel/analytics": "^2.0.1",
+    "google-auth-library": "^11.1.0",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^1.48.0",
+    "next": "16.3.8",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.3.289",
+    "posthog-js": "^1.434.16",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "resend": "^6.30.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5",
+    "vitest": "^5.0.2"
+  }
+}
